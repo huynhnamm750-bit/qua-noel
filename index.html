@@ -445,8 +445,9 @@
 
     <span class="field-label">Nhạc nền Noel</span>
     <select id="sel-song" onchange="applySongChoice()">
-      <option value="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Jingle_Bells_%28Kevin_MacLeod%29.ogg/Jingle_Bells_%28Kevin_MacLeod%29.ogg.mp3">🎵 Jingle Bells (Không lời êm tai)</option>
-      <option value="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/We_Wish_You_a_Merry_Christmas_%28Kevin_MacLeod%29.ogg/We_Wish_You_a_Merry_Christmas_%28Kevin_MacLeod%29.ogg.mp3">🎄 We Wish You a Merry Christmas</option>
+      <option value="https://cdn.pixabay.com/download/audio/2022/11/22/audio_5e9d383405.mp3?filename=jingle-bells-piano-126114.mp3">🎹 Jingle Bells Piano (Ấm áp)</option>
+      <option value="https://cdn.pixabay.com/download/audio/2022/12/14/audio_4f7e7f2f2b.mp3?filename=we-wish-you-a-merry-christmas-126685.mp3">🎄 We Wish You a Merry Christmas</option>
+      <option value="https://cdn.pixabay.com/download/audio/2023/12/05/audio_369e4a76eb.mp3?filename=deck-the-halls-music-box-179248.mp3">🔔 Deck The Halls Music Box</option>
       <option value="custom">🔗 Link nhạc .mp3 tự chọn bên dưới</option>
     </select>
     <input id="inp-song-url" placeholder="Link nhạc .mp3 (nếu chọn link tự chọn)">
@@ -525,7 +526,7 @@ function startSong() {
   if (bgm.src !== url) {
     bgm.src = url;
   }
-  bgm.volume = 0.65;
+  bgm.volume = 0.7;
   bgm.play().then(function() {
     songPlaying = true;
     updateMusicBtn();
