@@ -3,20 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quà Giáng Sinh Đặc Biệt</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<title>Merry Christmas — Món Quà Dành Riêng</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(255,255,255,0.2); }
+  :root {
+    --accent-1: #ff4b72;
+    --accent-2: #ffb703;
+    --gold: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(255,255,255,0.18); }
   html, body {
     width: 100%;
-    height: 100%;
-    background: #0d111a;
+    min-height: 100%;
+    background: #090c14;
     color: #fff;
     font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
   }
   body {
-    background: radial-gradient(circle at top, #1f0b15 0%, #090d16 100%);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 75, 114, 0.18), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(255, 183, 3, 0.12), transparent 40%),
+      linear-gradient(180deg, #120914 0%, #090d16 55%, #060911 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -33,57 +41,88 @@
     pointer-events: none;
   }
   #snow-canvas { z-index: 1; }
-  #fx-canvas { z-index: 20; }
+  #fx-canvas { z-index: 25; }
 
   .top-bar {
+    display: none;
     position: fixed;
     top: 14px;
     left: 14px;
     right: 14px;
-    z-index: 30;
-    display: flex;
+    z-index: 35;
     justify-content: space-between;
+    gap: 8px;
+  }
+  .top-right {
+    display: flex;
+    gap: 8px;
   }
   .pill-btn {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(20, 26, 42, 0.82);
+    border: 1px solid rgba(255, 209, 102, 0.35);
     color: #fff;
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 999px;
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
   }
+  .pill-btn:active { transform: scale(0.96); }
 
   #intro-screen {
     position: relative;
     z-index: 40;
     width: 100%;
-    max-width: 390px;
+    max-width: 392px;
   }
   .card {
-    background: #171c2b;
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    border-radius: 24px;
-    padding: 30px 22px;
+    background: linear-gradient(165deg, rgba(28, 34, 54, 0.96), rgba(16, 20, 34, 0.98));
+    border: 1px solid rgba(255, 209, 102, 0.42);
+    border-radius: 28px;
+    padding: 32px 24px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.12);
   }
-  .emoji-top { font-size: 52px; margin-bottom: 10px; }
+  .badge-xmas {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255, 209, 102, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .emoji-top { font-size: 54px; line-height: 1.1; margin-bottom: 12px; }
   h1 {
     font-family: 'Dancing Script', cursive;
-    font-size: 36px;
-    color: #ffd700;
+    font-size: 38px;
+    color: var(--gold);
     margin-bottom: 12px;
-    line-height: 1.2;
+    line-height: 1.15;
+    text-shadow: 0 4px 18px rgba(255, 209, 102, 0.25);
   }
-  p.desc { font-size: 15px; line-height: 1.6; color: #e2e8f0; margin-bottom: 22px; }
-  .highlight { color: #ffd700; font-weight: 700; text-decoration: underline; }
-
+  p.desc {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #dbe3f0;
+    margin-bottom: 24px;
+  }
+  .highlight {
+    color: var(--gold);
+    font-weight: 700;
+    border-bottom: 1.5px dashed rgba(255, 209, 102, 0.75);
+    padding-bottom: 1px;
+  }
   .btn-main {
     display: block;
     width: 100%;
-    background: linear-gradient(90deg, #ff416c, #ff9a00);
+    background: linear-gradient(95deg, var(--accent-1), var(--accent-2));
     border: none;
     color: #fff;
     font-family: inherit;
@@ -92,9 +131,9 @@
     padding: 15px 24px;
     border-radius: 999px;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(255, 65, 108, 0.45);
+    box-shadow: 0 10px 28px rgba(255, 75, 114, 0.42);
   }
-  .btn-main:active { opacity: 0.85; transform: scale(0.98); }
+  .btn-main:active { opacity: 0.88; transform: scale(0.98); }
 
   #main-scene {
     display: none;
@@ -105,18 +144,25 @@
     max-width: 420px;
     flex-direction: column;
     align-items: center;
-    margin-top: 32px;
+    margin-top: 38px;
+    padding-bottom: 20px;
   }
   .scene-title {
     font-family: 'Dancing Script', cursive;
-    font-size: 34px;
-    color: #ffd700;
-    text-shadow: 0 0 14px rgba(255, 215, 0, 0.5);
+    font-size: 36px;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
     margin-bottom: 4px;
   }
   .scene-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
 
-  .tree-wrap { position: relative; width: 260px; height: 300px; margin: 0 auto 12px; }
+  .tree-wrap {
+    position: relative;
+    width: 264px;
+    height: 304px;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  }
   .star {
     font-size: 38px;
     position: absolute;
@@ -124,6 +170,7 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
+    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.85));
   }
   .layer {
     position: absolute;
@@ -134,54 +181,82 @@
     border-left: solid transparent;
     border-right: solid transparent;
   }
-  .l1 { top: 28px; border-left-width: 65px; border-right-width: 65px; border-bottom: 85px solid #198754; z-index: 4; }
-  .l2 { top: 82px; border-left-width: 90px; border-right-width: 90px; border-bottom: 105px solid #157347; z-index: 3; }
-  .l3 { top: 142px; border-left-width: 115px; border-right-width: 115px; border-bottom: 120px solid #0f5132; z-index: 2; }
+  .l1 { top: 28px; border-left-width: 66px; border-right-width: 66px; border-bottom: 86px solid #198754; z-index: 4; }
+  .l2 { top: 82px; border-left-width: 92px; border-right-width: 92px; border-bottom: 106px solid #157347; z-index: 3; }
+  .l3 { top: 142px; border-left-width: 118px; border-right-width: 118px; border-bottom: 122px solid #0f5132; z-index: 2; }
   .trunk {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 42px;
+    width: 44px;
     height: 44px;
-    background: #5c3a21;
-    border-radius: 0 0 8px 8px;
+    background: linear-gradient(180deg, #6f4527, #472914);
+    border-radius: 0 0 10px 10px;
   }
 
   .ornament {
     position: absolute;
     z-index: 6;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    border: 2px solid #fff;
+    border: 2px solid rgba(255,255,255,0.9);
     font-size: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }
-  .o1 { top: 82px; left: 113px; background: #ff416c; }
-  .o2 { top: 136px; left: 82px; background: #ffbe0b; }
+  .ornament:active { transform: scale(0.9); }
+  .o1 { top: 82px; left: 114px; background: #ff4b72; }
+  .o2 { top: 136px; left: 82px; background: #ffb703; }
   .o3 { top: 140px; right: 82px; background: #3a86ff; }
-  .o4 { top: 202px; left: 65px; background: #ff006e; }
-  .o5 { top: 206px; right: 65px; background: #8338ec; }
+  .o4 { top: 202px; left: 64px; background: #ff006e; }
+  .o5 { top: 206px; right: 64px; background: #8338ec; }
 
-  .action-row { display: flex; gap: 10px; width: 100%; justify-content: center; position: relative; min-height: 48px; }
+  .wish-box {
+    min-height: 42px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 209, 102, 0.24);
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    min-height: 48px;
+  }
   .btn-gift {
-    background: linear-gradient(90deg, #ffbe0b, #fb5607);
+    background: linear-gradient(90deg, #ffb703, #fb5607);
     border: none;
     color: #fff;
+    font-family: inherit;
     font-weight: 700;
-    padding: 12px 20px;
+    padding: 12px 22px;
     border-radius: 999px;
     font-size: 15px;
     cursor: pointer;
+    box-shadow: 0 8px 22px rgba(251, 86, 7, 0.38);
   }
   .btn-no {
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
     color: #fff;
+    font-family: inherit;
     font-weight: 700;
     padding: 12px 18px;
     border-radius: 999px;
@@ -194,52 +269,102 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(0,0,0,0.82);
+    background: rgba(4, 6, 12, 0.84);
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 16px;
   }
   .modal-box {
-    background: #1c182b;
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    border-radius: 22px;
-    padding: 22px;
-    max-width: 380px;
+    background: linear-gradient(165deg, #211c33, #151829);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    border-radius: 24px;
+    padding: 22px 20px;
+    max-width: 392px;
     width: 100%;
     text-align: center;
     max-height: 88vh;
     overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
   }
   .letter-img {
     width: 100%;
-    max-height: 180px;
+    max-height: 185px;
     object-fit: cover;
     border-radius: 14px;
-    margin-bottom: 12px;
+    margin: 10px 0 6px;
     display: none;
+    border: 1px solid rgba(255,255,255,0.18);
   }
   .letter-body {
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.7;
     color: #f8fafc;
     white-space: pre-line;
     margin: 12px 0;
     text-align: left;
     background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
     padding: 14px;
-    border-radius: 14px;
+    border-radius: 16px;
   }
-  .sign { text-align: right; font-weight: 700; color: #ffd700; margin-bottom: 16px; }
+  .sign { text-align: right; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+
+  .field-label {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin: 6px 0 4px;
+    font-weight: 600;
+  }
   input, textarea {
     width: 100%;
     background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.2);
     color: #fff;
     padding: 10px 12px;
     border-radius: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-family: inherit;
     font-size: 14px;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .preset-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 0 10px;
+  }
+  .preset-chip {
+    background: rgba(255, 209, 102, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    color: var(--gold);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .theme-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 6px 0 12px;
+  }
+  .theme-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+  }
+  .theme-dot.active {
+    border-color: #fff;
+    transform: scale(1.12);
   }
 </style>
 </head>
@@ -248,23 +373,27 @@
 <canvas id="snow-canvas"></canvas>
 <canvas id="fx-canvas"></canvas>
 
-<div class="top-bar">
-  <button class="pill-btn" type="button" onclick="burstFx(60)">🎆 Bắn pháo hoa</button>
-  <button class="pill-btn" type="button" onclick="showModal('edit-modal')">✏️ Tùy chỉnh quà</button>
+<div class="top-bar" id="top-bar">
+  <button class="pill-btn" id="music-toggle" type="button" onclick="toggleSong()">🔇 Nhạc</button>
+  <div class="top-right">
+    <button class="pill-btn" type="button" onclick="burstFx(70)">🎆 Pháo hoa</button>
+    <button class="pill-btn" type="button" onclick="showModal('edit-modal')">✏️ Tùy chỉnh</button>
+  </div>
 </div>
 
 <div id="intro-screen">
   <div class="card">
+    <div class="badge-xmas">✨ Secret Christmas Gift ✨</div>
     <div class="emoji-top">🎅🎁</div>
     <h1>Ting Tong! Có Quà Noel Nè</h1>
-    <p class="desc">Ông già Noel vừa gửi một món quà bí mật dành riêng cho <span class="highlight" id="intro-name">Cậu</span>. Bấm nút bên dưới để mở không gian Giáng sinh nhé!</p>
+    <p class="desc">Một món quà Giáng sinh nhỏ xinh đang chờ <span class="highlight" id="intro-name">Cậu</span> mở ra. Bấm nút bên dưới để bước vào không gian Noel nhé!</p>
     <button class="btn-main" type="button" onclick="goMain()">Mở Không Gian Giáng Sinh ✨</button>
   </div>
 </div>
 
 <div id="main-scene">
   <div class="scene-title">Merry Christmas, <span id="main-name">Cậu</span>!</div>
-  <div class="scene-sub">Chạm vào từng quả châu trên cây thông để xem bí mật nhé ✨</div>
+  <div class="scene-sub">Chạm vào từng quả châu trên cây thông để mở lời nhắn ✨</div>
 
   <div class="tree-wrap">
     <div class="star">⭐</div>
@@ -279,7 +408,7 @@
     <button class="ornament o5" type="button" onclick="pickWish(4)">💖</button>
   </div>
 
-  <div id="wish-toast" style="min-height: 24px; font-size: 14px; color: #ffd700; font-weight: 700; margin-bottom: 10px;"></div>
+  <div class="wish-box" id="wish-toast">Chạm thử một quả châu bất kỳ trên cây thông nhé 🎄</div>
 
   <div class="action-row">
     <button class="btn-gift" type="button" onclick="showModal('letter-modal')">💌 Mở Thư Bí Mật</button>
@@ -289,21 +418,45 @@
 
 <div class="modal" id="letter-modal">
   <div class="modal-box">
-    <h2 style="font-family:'Dancing Script',cursive; font-size:30px; color:#ffd700;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
+    <h2 style="font-family:'Dancing Script',cursive; font-size:32px; color:#ffd166;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
     <img id="letter-photo" class="letter-img" alt="Kỷ niệm">
-    <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, xinh đẹp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
-    <div class="sign" id="letter-sign">— Ông già Noel bí mật</div>
-    <button class="btn-main" type="button" onclick="closeModal('letter-modal'); burstFx(120);">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
+    <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, ấm áp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
+    <div class="sign" id="letter-sign">— Người gửi quà Noel</div>
+    <button class="btn-main" type="button" onclick="closeModal('letter-modal'); burstFx(130);">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
   </div>
 </div>
 
 <div class="modal" id="edit-modal">
   <div class="modal-box">
-    <h3 style="color:#ffd700; margin-bottom:12px;">✏️ Cá nhân hóa món quà</h3>
-    <input id="inp-name" placeholder="Tên người nhận (VD: Em bé, Linh...)">
-    <input id="inp-sign" placeholder="Chữ ký người gửi (VD: Anh, Bạn thân...)">
-    <input id="inp-img" placeholder="Link ảnh chung (không bắt buộc)">
+    <h3 style="color:#ffd166; margin-bottom:10px; font-size:18px;">✏️ Tùy Chỉnh Món Quà</h3>
+
+    <span class="field-label">Chọn tông màu nút & điểm nhấn</span>
+    <div class="theme-row">
+      <button type="button" class="theme-dot active" style="background:linear-gradient(135deg,#ff4b72,#ffb703)" onclick="pickTheme('#ff4b72','#ffb703',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#ff2a5f,#c9184a)" onclick="pickTheme('#ff2a5f','#ff758f',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#10b981,#fbbf24)" onclick="pickTheme('#10b981','#fbbf24',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="pickTheme('#6366f1','#f472b6',this)"></button>
+    </div>
+
+    <span class="field-label">Tên người nhận</span>
+    <input id="inp-name" placeholder="VD: Em bé, Linh, Minh...">
+
+    <span class="field-label">Chữ ký người gửi</span>
+    <input id="inp-sign" placeholder="VD: Anh, Người thương, Bạn thân...">
+
+    <span class="field-label">Link ảnh kỷ niệm (tùy chọn)</span>
+    <input id="inp-img" placeholder="Dán link ảnh https://...">
+
+    <span class="field-label">Mẫu lời chúc nhanh</span>
+    <div class="preset-row">
+      <button type="button" class="preset-chip" onclick="setPreset('sweet')">💖 Ngọt ngào</button>
+      <button type="button" class="preset-chip" onclick="setPreset('funny')">😜 Hài hước</button>
+      <button type="button" class="preset-chip" onclick="setPreset('friend')">🎄 Bạn bè</button>
+    </div>
+
+    <span class="field-label">Nội dung bức thư</span>
     <textarea id="inp-msg" rows="4" placeholder="Nhập lời chúc Giáng sinh của bạn..."></textarea>
+
     <button class="btn-main" type="button" onclick="saveGift()" style="margin-bottom:8px;">🔗 Lưu & Copy Link Tặng</button>
     <button class="pill-btn" type="button" onclick="closeModal('edit-modal')" style="width:100%;">Đóng</button>
   </div>
@@ -315,21 +468,102 @@ var WISHES = [
   "❄️ Mọi muộn phiền năm cũ sẽ tan biến như tuyết gặp nắng mai!",
   "🔔 Tiếng chuông Noel vang lên mang theo thật nhiều may mắn cho cậu!",
   "🧸 Luôn giữ nụ cười rạng rỡ trên môi nhé, vì cậu xứng đáng!",
-  "💖 Cảm ơn cậu đã xuất hiện và làm thế giới này thêm đặc biệt!"
+  "💖 Cảm ơn cậu đã xuất hiện và làm mùa đông này thêm đặc biệt!"
 ];
+
+var PRESETS = {
+  sweet: "Noel này tuyết có rơi hay không cũng chẳng quan trọng, chỉ cần thấy cậu vui và bình yên là đã đủ ấm áp rồi. Chúc cậu mùa Giáng sinh thật rạng rỡ nhé! ❤️🎄",
+  funny: "Quà Noel xịn nhất hôm nay chính là... cái web này và một người luôn nhớ tới cậu. Đừng bấm nút 'Không nhận' nữa, nhận hết đi cho đỡ phí! 😜🎁",
+  friend: "Chúc cậu một mùa Giáng sinh thật chill, ăn ngon ngủ kỹ, ví tiền rủng rỉnh và gặp toàn điều may mắn trong thời gian tới nhé! ❄️✨"
+};
+
+var currentTheme = { c1: "#ff4b72", c2: "#ffb703" };
+
+/* Nhạc hộp nhạc Jingle Bells an toàn cho iOS */
+var ac = null, songOn = false, songLoop = null;
+var MELODY = [
+  329.63, 329.63, 329.63, 0,
+  329.63, 329.63, 329.63, 0,
+  329.63, 392.00, 261.63, 293.66, 329.63, 0,
+  349.23, 349.23, 349.23, 349.23,
+  349.23, 329.63, 329.63, 329.63,
+  329.63, 293.66, 293.66, 329.63, 293.66, 0, 392.00
+];
+
+function tone(freq, sec) {
+  try {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!ac) ac = new Ctx();
+    if (ac.state === "suspended") ac.resume();
+    var osc = ac.createOscillator();
+    var g = ac.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.06, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + sec);
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + sec);
+  } catch (e) {}
+}
+
+function startSong() {
+  if (songOn) return;
+  songOn = true;
+  var b = document.getElementById("music-toggle");
+  if (b) b.textContent = "🔊 Nhạc";
+  var step = 0;
+  songLoop = setInterval(function() {
+    if (!songOn) return;
+    var f = MELODY[step % MELODY.length];
+    if (f > 0) tone(f, 0.32);
+    step++;
+  }, 310);
+}
+
+function stopSong() {
+  songOn = false;
+  if (songLoop) clearInterval(songLoop);
+  var b = document.getElementById("music-toggle");
+  if (b) b.textContent = "🔇 Nhạc";
+}
+
+function toggleSong() {
+  if (songOn) stopSong();
+  else startSong();
+}
+
+function pickTheme(c1, c2, el) {
+  currentTheme = { c1: c1, c2: c2 };
+  document.documentElement.style.setProperty("--accent-1", c1);
+  document.documentElement.style.setProperty("--accent-2", c2);
+  var dots = document.querySelectorAll(".theme-dot");
+  for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+  if (el) el.classList.add("active");
+}
+
+function setPreset(key) {
+  var ta = document.getElementById("inp-msg");
+  if (ta && PRESETS[key]) ta.value = PRESETS[key];
+}
 
 function goMain() {
   var intro = document.getElementById("intro-screen");
   var scene = document.getElementById("main-scene");
+  var topBar = document.getElementById("top-bar");
   if (intro) intro.style.display = "none";
   if (scene) scene.style.display = "flex";
-  burstFx(50);
+  if (topBar) topBar.style.display = "flex";
+  startSong();
+  burstFx(60);
 }
 
 function pickWish(idx) {
   var el = document.getElementById("wish-toast");
   if (el && WISHES[idx]) el.textContent = WISHES[idx];
-  burstFx(24);
+  burstFx(26);
 }
 
 function moveNo() {
@@ -360,7 +594,7 @@ snowC.width = fxC.width = W;
 snowC.height = fxC.height = H;
 
 var flakes = [];
-for (var i = 0; i < 60; i++) {
+for (var i = 0; i < 65; i++) {
   flakes.push({
     x: Math.random() * W,
     y: Math.random() * H,
@@ -388,19 +622,19 @@ loopSnow();
 
 var parts = [];
 function burstFx(n) {
-  var cols = ["#ff416c", "#ffd700", "#00f5d4", "#ffbe0b", "#ff006e", "#ffffff"];
+  var cols = [currentTheme.c1, currentTheme.c2, "#ffd166", "#00f5d4", "#ff758f", "#ffffff"];
   for (var b = 0; b < 3; b++) {
     var cx = W * (0.25 + Math.random() * 0.5);
     var cy = H * (0.2 + Math.random() * 0.35);
     for (var k = 0; k < n / 3; k++) {
       var ang = Math.random() * Math.PI * 2;
-      var spd = Math.random() * 4.5 + 1.8;
+      var spd = Math.random() * 4.8 + 1.8;
       parts.push({
         x: cx, y: cy,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
         life: 1,
-        heart: Math.random() > 0.55,
+        heart: Math.random() > 0.5,
         col: cols[Math.floor(Math.random() * cols.length)]
       });
     }
@@ -415,7 +649,7 @@ function loopFx() {
     p.x += p.vx;
     p.y += p.vy;
     p.vy += 0.06;
-    p.life -= 0.015;
+    p.life -= 0.014;
     if (p.life > 0) {
       fCtx.globalAlpha = p.life;
       if (p.heart) {
@@ -424,7 +658,7 @@ function loopFx() {
       } else {
         fCtx.fillStyle = p.col;
         fCtx.beginPath();
-        fCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        fCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
         fCtx.fill();
       }
       next.push(p);
@@ -457,6 +691,11 @@ function applyGift(d) {
     img.src = d.i;
     img.style.display = "block";
   }
+  if (d.c1 && d.c2) {
+    currentTheme = { c1: d.c1, c2: d.c2 };
+    document.documentElement.style.setProperty("--accent-1", d.c1);
+    document.documentElement.style.setProperty("--accent-2", d.c2);
+  }
 }
 
 try {
@@ -476,7 +715,9 @@ function saveGift() {
     n: document.getElementById("inp-name").value.trim(),
     s: document.getElementById("inp-sign").value.trim(),
     i: document.getElementById("inp-img").value.trim(),
-    m: document.getElementById("inp-msg").value.trim()
+    m: document.getElementById("inp-msg").value.trim(),
+    c1: currentTheme.c1,
+    c2: currentTheme.c2
   };
   applyGift(d);
   var enc = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
@@ -484,13 +725,13 @@ function saveGift() {
   try { history.replaceState(null, "", "#" + enc); } catch (e) {}
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(link).then(function() {
-      alert("Đã lưu và copy link tặng!");
+      alert("Đã lưu và copy link tặng! Bạn có thể dán gửi ngay cho người ấy.");
       closeModal("edit-modal");
     }).catch(function() {
-      prompt("Copy link dưới đây để gửi:", link);
+      prompt("Copy đường link dưới đây để gửi:", link);
     });
   } else {
-    prompt("Copy link dưới đây để gửi:", link);
+    prompt("Copy đường link dưới đây để gửi:", link);
   }
 }
 </script>
