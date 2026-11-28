@@ -317,7 +317,7 @@
     margin: 6px 0 4px;
     font-weight: 600;
   }
-  input, textarea {
+  input, textarea, select {
     width: 100%;
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.2);
@@ -328,7 +328,11 @@
     font-family: inherit;
     font-size: 14px;
   }
-  input:focus, textarea:focus {
+  select option {
+    background: #151829;
+    color: #fff;
+  }
+  input:focus, textarea:focus, select:focus {
     outline: none;
     border-color: var(--gold);
   }
@@ -372,6 +376,7 @@
 
 <canvas id="snow-canvas"></canvas>
 <canvas id="fx-canvas"></canvas>
+<audio id="bgm" loop preload="auto"></audio>
 
 <div class="top-bar" id="top-bar">
   <button class="pill-btn" id="music-toggle" type="button" onclick="toggleSong()">🔇 Nhạc</button>
@@ -438,6 +443,14 @@
       <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="pickTheme('#6366f1','#f472b6',this)"></button>
     </div>
 
+    <span class="field-label">Nhạc nền Noel</span>
+    <select id="sel-song" onchange="applySongChoice()">
+      <option value="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9b/Jingle_Bells_%28Kevin_MacLeod%29.ogg/Jingle_Bells_%28Kevin_MacLeod%29.ogg.mp3">🎵 Jingle Bells (Không lời êm tai)</option>
+      <option value="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/We_Wish_You_a_Merry_Christmas_%28Kevin_MacLeod%29.ogg/We_Wish_You_a_Merry_Christmas_%28Kevin_MacLeod%29.ogg.mp3">🎄 We Wish You a Merry Christmas</option>
+      <option value="custom">🔗 Link nhạc .mp3 tự chọn bên dưới</option>
+    </select>
+    <input id="inp-song-url" placeholder="Link nhạc .mp3 (nếu chọn link tự chọn)">
+
     <span class="field-label">Tên người nhận</span>
     <input id="inp-name" placeholder="VD: Em bé, Linh, Minh...">
 
@@ -478,60 +491,58 @@ var PRESETS = {
 };
 
 var currentTheme = { c1: "#ff4b72", c2: "#ffb703" };
+var bgm = document.getElementById("bgm");
+var songPlaying = false;
 
-/* Nhạc hộp nhạc Jingle Bells an toàn cho iOS */
-var ac = null, songOn = false, songLoop = null;
-var MELODY = [
-  329.63, 329.63, 329.63, 0,
-  329.63, 329.63, 329.63, 0,
-  329.63, 392.00, 261.63, 293.66, 329.63, 0,
-  349.23, 349.23, 349.23, 349.23,
-  349.23, 329.63, 329.63, 329.63,
-  329.63, 293.66, 293.66, 329.63, 293.66, 0, 392.00
-];
+function getSelectedSongUrl() {
+  var sel = document.getElementById("sel-song");
+  var customInp = document.getElementById("inp-song-url");
+  if (sel && sel.value === "custom") {
+    return (customInp && customInp.value.trim()) || "";
+  }
+  return (sel && sel.value) || "";
+}
 
-function tone(freq, sec) {
-  try {
-    var Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    if (!ac) ac = new Ctx();
-    if (ac.state === "suspended") ac.resume();
-    var osc = ac.createOscillator();
-    var g = ac.createGain();
-    osc.type = "triangle";
-    osc.frequency.value = freq;
-    g.gain.setValueAtTime(0.06, ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + sec);
-    osc.connect(g);
-    g.connect(ac.destination);
-    osc.start();
-    osc.stop(ac.currentTime + sec);
-  } catch (e) {}
+function applySongChoice() {
+  var url = getSelectedSongUrl();
+  if (!url) return;
+  var wasPlaying = songPlaying;
+  bgm.src = url;
+  bgm.load();
+  if (wasPlaying) {
+    bgm.play().catch(function() {});
+  }
+}
+
+function updateMusicBtn() {
+  var b = document.getElementById("music-toggle");
+  if (b) b.textContent = songPlaying ? "🔊 Nhạc" : "🔇 Nhạc";
 }
 
 function startSong() {
-  if (songOn) return;
-  songOn = true;
-  var b = document.getElementById("music-toggle");
-  if (b) b.textContent = "🔊 Nhạc";
-  var step = 0;
-  songLoop = setInterval(function() {
-    if (!songOn) return;
-    var f = MELODY[step % MELODY.length];
-    if (f > 0) tone(f, 0.32);
-    step++;
-  }, 310);
+  var url = getSelectedSongUrl();
+  if (!url) return;
+  if (bgm.src !== url) {
+    bgm.src = url;
+  }
+  bgm.volume = 0.65;
+  bgm.play().then(function() {
+    songPlaying = true;
+    updateMusicBtn();
+  }).catch(function() {
+    songPlaying = false;
+    updateMusicBtn();
+  });
 }
 
 function stopSong() {
-  songOn = false;
-  if (songLoop) clearInterval(songLoop);
-  var b = document.getElementById("music-toggle");
-  if (b) b.textContent = "🔇 Nhạc";
+  try { bgm.pause(); } catch (e) {}
+  songPlaying = false;
+  updateMusicBtn();
 }
 
 function toggleSong() {
-  if (songOn) stopSong();
+  if (songPlaying) stopSong();
   else startSong();
 }
 
@@ -696,6 +707,14 @@ function applyGift(d) {
     document.documentElement.style.setProperty("--accent-1", d.c1);
     document.documentElement.style.setProperty("--accent-2", d.c2);
   }
+  if (d.songType) {
+    var sel = document.getElementById("sel-song");
+    if (sel) sel.value = d.songType;
+  }
+  if (d.songCustom) {
+    var ci = document.getElementById("inp-song-url");
+    if (ci) ci.value = d.songCustom;
+  }
 }
 
 try {
@@ -711,13 +730,17 @@ try {
 } catch (e) {}
 
 function saveGift() {
+  var sel = document.getElementById("sel-song");
+  var customUrl = document.getElementById("inp-song-url").value.trim();
   var d = {
     n: document.getElementById("inp-name").value.trim(),
     s: document.getElementById("inp-sign").value.trim(),
     i: document.getElementById("inp-img").value.trim(),
     m: document.getElementById("inp-msg").value.trim(),
     c1: currentTheme.c1,
-    c2: currentTheme.c2
+    c2: currentTheme.c2,
+    songType: sel ? sel.value : "",
+    songCustom: customUrl
   };
   applyGift(d);
   var enc = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
