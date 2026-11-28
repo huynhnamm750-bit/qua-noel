@@ -27,7 +27,6 @@
   }
   #fx-canvas { z-index: 30; }
 
-  /* Màn hình chào */
   #intro-screen {
     position: fixed;
     inset: 0;
@@ -37,7 +36,7 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.4s ease;
   }
   .card {
     background: rgba(255, 255, 255, 0.08);
@@ -50,6 +49,8 @@
     width: 100%;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    position: relative;
+    z-index: 55;
   }
   .emoji-top { font-size: 52px; margin-bottom: 12px; }
   h1 {
@@ -74,10 +75,11 @@
     width: 100%;
     box-shadow: 0 8px 25px rgba(255, 65, 108, 0.45);
     touch-action: manipulation;
+    position: relative;
+    z-index: 60;
   }
   .btn-main:active { transform: scale(0.96); }
 
-  /* Nút góc trên */
   .top-bar {
     position: fixed;
     top: 16px;
@@ -99,9 +101,9 @@
     font-weight: 700;
     cursor: pointer;
     backdrop-filter: blur(8px);
+    touch-action: manipulation;
   }
 
-  /* Không gian chính */
   #main-scene {
     position: relative;
     z-index: 10;
@@ -122,7 +124,6 @@
   }
   .scene-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
 
-  /* Cây thông Noel */
   .tree-wrap { position: relative; width: 260px; height: 310px; margin: 0 auto 14px; }
   .star {
     font-size: 40px;
@@ -159,7 +160,6 @@
     border-radius: 0 0 8px 8px;
   }
 
-  /* Quả châu */
   .ornament {
     position: absolute;
     z-index: 6;
@@ -174,6 +174,7 @@
     cursor: pointer;
     box-shadow: 0 0 12px rgba(255,255,255,0.8);
     animation: glow 1.4s infinite alternate;
+    touch-action: manipulation;
   }
   .o1 { top: 85px; left: 113px; background: #ff416c; }
   .o2 { top: 140px; left: 82px; background: #ffbe0b; }
@@ -181,7 +182,6 @@
   .o4 { top: 210px; left: 65px; background: #ff006e; }
   .o5 { top: 215px; right: 65px; background: #8338ec; }
 
-  /* Nút hành động dưới cây thông */
   .action-row { display: flex; gap: 10px; width: 100%; justify-content: center; position: relative; min-height: 48px; }
   .btn-gift {
     background: linear-gradient(90deg, #ffbe0b, #fb5607);
@@ -193,6 +193,7 @@
     font-size: 15px;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(251, 86, 7, 0.45);
+    touch-action: manipulation;
   }
   .btn-no {
     background: rgba(255,255,255,0.15);
@@ -204,13 +205,13 @@
     font-size: 14px;
     cursor: pointer;
     transition: transform 0.15s ease;
+    touch-action: manipulation;
   }
 
-  /* Modal thư & tùy chỉnh */
   .modal {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: 70;
     background: rgba(0,0,0,0.78);
     display: none;
     align-items: center;
@@ -270,21 +271,19 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="top-bar">
-  <button class="pill-btn" id="music-btn" onclick="toggleMusic()">🔇 Nhạc</button>
-  <button class="pill-btn" onclick="openModal('edit-modal')">✏️ Tùy chỉnh quà</button>
+  <button class="pill-btn" id="music-btn" type="button">✨ Hiệu ứng</button>
+  <button class="pill-btn" id="open-edit-btn" type="button">✏️ Tùy chỉnh quà</button>
 </div>
 
-<!-- Màn hình mở đầu -->
 <div id="intro-screen">
   <div class="card">
     <div class="emoji-top">🎅🎁</div>
     <h1>Ting Tong! Có Quà Noel Nè</h1>
-    <p class="desc">Ông già Noel vừa gửi một món quà bí mật dành riêng cho <span class="highlight" id="intro-name">Cậu</span>. Bật loa lên để cảm nhận không khí Giáng sinh nhé!</p>
-    <button class="btn-main" id="start-btn" onclick="startExperience()">Mở Không Gian Giáng Sinh ✨</button>
+    <p class="desc">Ông già Noel vừa gửi một món quà bí mật dành riêng cho <span class="highlight" id="intro-name">Cậu</span>. Chạm nút bên dưới để mở không gian Giáng sinh nhé!</p>
+    <button class="btn-main" id="start-btn" type="button">Mở Không Gian Giáng Sinh ✨</button>
   </div>
 </div>
 
-<!-- Không gian cây thông -->
 <div id="main-scene">
   <div class="scene-title">Merry Christmas, <span id="main-name">Cậu</span>!</div>
   <div class="scene-sub">Chạm vào từng quả châu trên cây thông để xem bí mật nhé ✨</div>
@@ -295,33 +294,31 @@
     <div class="layer l2"></div>
     <div class="layer l3"></div>
     <div class="trunk"></div>
-    <button class="ornament o1" onclick="showWish(0)">🎄</button>
-    <button class="ornament o2" onclick="showWish(1)">❄️</button>
-    <button class="ornament o3" onclick="showWish(2)">🔔</button>
-    <button class="ornament o4" onclick="showWish(3)">🧸</button>
-    <button class="ornament o5" onclick="showWish(4)">💖</button>
+    <button class="ornament o1" type="button" onclick="showWish(0)">🎄</button>
+    <button class="ornament o2" type="button" onclick="showWish(1)">❄️</button>
+    <button class="ornament o3" type="button" onclick="showWish(2)">🔔</button>
+    <button class="ornament o4" type="button" onclick="showWish(3)">🧸</button>
+    <button class="ornament o5" type="button" onclick="showWish(4)">💖</button>
   </div>
 
   <div id="wish-toast" style="min-height: 24px; font-size: 14px; color: #ffd700; font-weight: 700; margin-bottom: 12px;"></div>
 
   <div class="action-row">
-    <button class="btn-gift" onclick="openModal('letter-modal')">💌 Mở Thư Bí Mật</button>
-    <button class="btn-no" id="run-btn" onclick="dodgeBtn()" ontouchstart="dodgeBtn()">Không nhận 😜</button>
+    <button class="btn-gift" id="open-letter-btn" type="button">💌 Mở Thư Bí Mật</button>
+    <button class="btn-no" id="run-btn" type="button">Không nhận 😜</button>
   </div>
 </div>
 
-<!-- Modal Thư -->
 <div class="modal" id="letter-modal">
   <div class="modal-box">
     <h2 style="font-family:'Dancing Script',cursive; font-size:30px; color:#ffd700;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
     <img id="letter-photo" class="letter-img" alt="Kỷ niệm">
     <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, xinh đẹp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
     <div class="sign" id="letter-sign">— Ông già Noel bí mật</div>
-    <button class="btn-main" onclick="celebrateAndClose()">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
+    <button class="btn-main" id="celebrate-btn" type="button">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
   </div>
 </div>
 
-<!-- Modal Tùy chỉnh -->
 <div class="modal" id="edit-modal">
   <div class="modal-box">
     <h3 style="color:#ffd700; margin-bottom:12px;">✏️ Cá nhân hóa món quà</h3>
@@ -329,12 +326,13 @@
     <input id="inp-sign" placeholder="Chữ ký người gửi (VD: Anh, Bạn thân...)">
     <input id="inp-img" placeholder="Link ảnh chung (không bắt buộc)">
     <textarea id="inp-msg" rows="4" placeholder="Nhập lời chúc Giáng sinh của bạn..."></textarea>
-    <button class="btn-main" onclick="saveAndCopy()" style="margin-bottom:8px;">🔗 Lưu & Copy Link Tặng</button>
-    <button class="pill-btn" onclick="closeModal('edit-modal')" style="width:100%;">Đóng</button>
+    <button class="btn-main" id="save-copy-btn" type="button" style="margin-bottom:8px;">🔗 Lưu & Copy Link Tặng</button>
+    <button class="pill-btn" id="close-edit-btn" type="button" style="width:100%;">Đóng</button>
   </div>
 </div>
 
 <script>
+(function() {
   const wishes = [
     "✨ Chúc cậu một mùa Giáng sinh ấm áp và ngập tràn tiếng cười!",
     "❄️ Mọi muộn phiền năm cũ sẽ tan biến như tuyết gặp nắng mai!",
@@ -343,109 +341,96 @@
     "💖 Cảm ơn cậu đã xuất hiện và làm thế giới này thêm đặc biệt!"
   ];
 
-  let audioCtx = null, isPlaying = false, musicTimer = null;
+  const introScreen = document.getElementById('intro-screen');
+  const mainScene = document.getElementById('main-scene');
+  const startBtn = document.getElementById('start-btn');
 
-  function playNote(freq, dur) {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + dur);
-  }
-
-  function startMusic() {
-    if (isPlaying) return;
-    isPlaying = true;
-    document.getElementById('music-btn').textContent = '🔊 Nhạc';
-    const notes = [330,330,330,0, 330,330,330,0, 330,392,261,293,330,0, 349,349,349,349,349,330,330,330,330,293,293,330,293,0,392];
-    let idx = 0;
-    musicTimer = setInterval(() => {
-      if (!isPlaying) return;
-      const f = notes[idx % notes.length];
-      if (f > 0) playNote(f, 0.35);
-      idx++;
-    }, 320);
-  }
-
-  function toggleMusic() {
-    if (isPlaying) {
-      isPlaying = false;
-      clearInterval(musicTimer);
-      document.getElementById('music-btn').textContent = '🔇 Nhạc';
-    } else {
-      startMusic();
+  function openMainScene(e) {
+    if (e) e.preventDefault();
+    if (introScreen) {
+      introScreen.style.display = 'none';
     }
+    if (mainScene) {
+      mainScene.style.display = 'flex';
+    }
+    try { launchCelebration(50); } catch (err) {}
   }
 
-  function startExperience() {
-    startMusic();
-    const intro = document.getElementById('intro-screen');
-    intro.style.opacity = '0';
-    setTimeout(() => {
-      intro.style.display = 'none';
-      document.getElementById('main-scene').style.display = 'flex';
-      launchCelebration(45);
-    }, 450);
+  if (startBtn) {
+    startBtn.addEventListener('click', openMainScene);
+    startBtn.addEventListener('touchend', openMainScene, { passive: false });
   }
 
-  function showWish(i) {
-    document.getElementById('wish-toast').textContent = wishes[i];
-    launchCelebration(20);
+  window.showWish = function(i) {
+    const toast = document.getElementById('wish-toast');
+    if (toast && wishes[i]) toast.textContent = wishes[i];
+    try { launchCelebration(24); } catch (err) {}
+  };
+
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.style.display = 'flex';
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.style.display = 'none';
   }
 
-  function dodgeBtn() {
-    const btn = document.getElementById('run-btn');
-    const x = (Math.random() - 0.5) * 180;
-    const y = (Math.random() - 0.5) * 140;
-    btn.style.transform = `translate(${x}px, ${y}px)`;
+  const runBtn = document.getElementById('run-btn');
+  if (runBtn) {
+    const dodge = function(e) {
+      e.preventDefault();
+      const x = (Math.random() - 0.5) * 160;
+      const y = (Math.random() - 0.5) * 120;
+      runBtn.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    runBtn.addEventListener('click', dodge);
+    runBtn.addEventListener('touchstart', dodge, { passive: false });
   }
 
-  function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-  function celebrateAndClose() {
+  document.getElementById('open-letter-btn').addEventListener('click', () => openModal('letter-modal'));
+  document.getElementById('celebrate-btn').addEventListener('click', () => {
     closeModal('letter-modal');
     launchCelebration(120);
-  }
+  });
+  document.getElementById('open-edit-btn').addEventListener('click', () => openModal('edit-modal'));
+  document.getElementById('close-edit-btn').addEventListener('click', () => closeModal('edit-modal'));
+  document.getElementById('music-btn').addEventListener('click', () => launchCelebration(60));
 
-  // Tuyết rơi
   const snowCanvas = document.getElementById('snow-canvas');
   const sCtx = snowCanvas.getContext('2d');
-  let W = snowCanvas.width = window.innerWidth;
-  let H = snowCanvas.height = window.innerHeight;
-  const flakes = Array.from({length: 70}, () => ({
-    x: Math.random() * W, y: Math.random() * H, r: Math.random() * 3 + 1, d: Math.random() + 0.5
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fCtx = fxCanvas.getContext('2d');
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  snowCanvas.width = fxCanvas.width = W;
+  snowCanvas.height = fxCanvas.height = H;
+
+  const flakes = Array.from({ length: 65 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 3 + 1,
+    d: Math.random() + 0.5
   }));
 
   function drawSnow() {
     sCtx.clearRect(0, 0, W, H);
     sCtx.fillStyle = 'rgba(255,255,255,0.8)';
     sCtx.beginPath();
-    flakes.forEach(f => {
+    for (const f of flakes) {
       sCtx.moveTo(f.x, f.y);
       sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       f.y += f.d;
       f.x += Math.sin(f.y * 0.01) * 0.5;
       if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
-    });
+    }
     sCtx.fill();
     requestAnimationFrame(drawSnow);
   }
   drawSnow();
 
-  // Pháo hoa & Tim bay
-  const fxCanvas = document.getElementById('fx-canvas');
-  const fCtx = fxCanvas.getContext('2d');
-  fxCanvas.width = W; fxCanvas.height = H;
   let particles = [];
-
   function launchCelebration(count) {
     const colors = ['#ff416c', '#ffd700', '#00f5d4', '#ffbe0b', '#ff006e', '#ffffff'];
     for (let b = 0; b < 3; b++) {
@@ -469,7 +454,7 @@
   function drawFx() {
     fCtx.clearRect(0, 0, W, H);
     particles = particles.filter(p => p.life > 0);
-    particles.forEach(p => {
+    for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
       p.vy += 0.06;
@@ -484,7 +469,7 @@
         fCtx.arc(p.x, p.y, 3, 0, Math.PI * 2);
         fCtx.fill();
       }
-    });
+    }
     fCtx.globalAlpha = 1;
     requestAnimationFrame(drawFx);
   }
@@ -495,7 +480,6 @@
     H = snowCanvas.height = fxCanvas.height = window.innerHeight;
   });
 
-  // Đọc & lưu dữ liệu URL Hash
   function applyData(data) {
     if (data.n) {
       document.getElementById('intro-name').textContent = data.n;
@@ -511,21 +495,19 @@
     }
   }
 
-  function loadFromHash() {
-    try {
-      if (location.hash.length > 1) {
-        const json = decodeURIComponent(escape(atob(location.hash.slice(1))));
-        const data = JSON.parse(json);
-        applyData(data);
-        document.getElementById('inp-name').value = data.n || '';
-        document.getElementById('inp-sign').value = data.s || '';
-        document.getElementById('inp-img').value = data.i || '';
-        document.getElementById('inp-msg').value = data.m || '';
-      }
-    } catch (e) {}
-  }
+  try {
+    if (location.hash && location.hash.length > 1) {
+      const json = decodeURIComponent(escape(atob(location.hash.slice(1))));
+      const data = JSON.parse(json);
+      applyData(data);
+      document.getElementById('inp-name').value = data.n || '';
+      document.getElementById('inp-sign').value = data.s || '';
+      document.getElementById('inp-img').value = data.i || '';
+      document.getElementById('inp-msg').value = data.m || '';
+    }
+  } catch (err) {}
 
-  function saveAndCopy() {
+  document.getElementById('save-copy-btn').addEventListener('click', () => {
     const data = {
       n: document.getElementById('inp-name').value.trim(),
       s: document.getElementById('inp-sign').value.trim(),
@@ -535,16 +517,19 @@
     applyData(data);
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
     const shareUrl = location.origin + location.pathname + '#' + encoded;
-    history.replaceState(null, '', '#' + encoded);
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      alert('Đã lưu và copy link tặng! Giờ bạn chỉ cần dán gửi cho người ấy.');
-      closeModal('edit-modal');
-    }).catch(() => {
-      prompt('Copy đường link dưới đây để gửi tặng:', shareUrl);
-    });
-  }
-
-  loadFromHash();
+    try { history.replaceState(null, '', '#' + encoded); } catch (err) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert('Đã lưu và copy link tặng!');
+        closeModal('edit-modal');
+      }).catch(() => {
+        prompt('Copy link dưới đây để gửi:', shareUrl);
+      });
+    } else {
+      prompt('Copy link dưới đây để gửi:', shareUrl);
+    }
+  });
+})();
 </script>
 </body>
 </html>
