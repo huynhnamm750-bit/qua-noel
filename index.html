@@ -4,32 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merry Christmas — Món Quà Dành Riêng</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent-1: #ff4b72;
-    --accent-2: #ffb703;
+    --accent-1: #e63956;
+    --accent-2: #f4a226;
     --gold: #ffd166;
+    --bg-top: #1a0b14;
+    --bg-mid: #0c1220;
+    --bg-bot: #070a12;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(255,255,255,0.18); }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: rgba(255, 209, 102, 0.2);
+  }
+
   html, body {
     width: 100%;
     min-height: 100%;
-    background: #090c14;
-    color: #fff;
+    background: var(--bg-bot);
+    color: #f8fafc;
     font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
   }
+
   body {
     background:
-      radial-gradient(circle at 50% 0%, rgba(255, 75, 114, 0.18), transparent 45%),
-      radial-gradient(circle at 85% 20%, rgba(255, 183, 3, 0.12), transparent 40%),
-      linear-gradient(180deg, #120914 0%, #090d16 55%, #060911 100%);
+      radial-gradient(ellipse 75% 45% at 50% -5%, rgba(255, 195, 113, 0.16), transparent 65%),
+      radial-gradient(circle at 15% 25%, rgba(230, 57, 86, 0.14), transparent 45%),
+      radial-gradient(circle at 88% 35%, rgba(56, 189, 248, 0.08), transparent 45%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 18px 14px;
+    transition: background 0.5s ease;
+  }
+
+  /* Ánh trăng mờ góc trên */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 38px;
+    right: 26px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff7d6, #fde68a 55%, rgba(253, 230, 138, 0.12) 75%, transparent 100%);
+    box-shadow: 0 0 36px rgba(253, 230, 138, 0.28);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.75;
   }
 
   #snow-canvas, #fx-canvas {
@@ -46,132 +75,181 @@
   .top-bar {
     display: none;
     position: fixed;
-    top: 14px;
-    left: 14px;
-    right: 14px;
+    top: 12px;
+    left: 12px;
+    right: 12px;
     z-index: 35;
     justify-content: space-between;
+    align-items: center;
     gap: 8px;
   }
   .top-right {
     display: flex;
-    gap: 8px;
+    gap: 7px;
   }
   .pill-btn {
-    background: rgba(20, 26, 42, 0.82);
-    border: 1px solid rgba(255, 209, 102, 0.35);
-    color: #fff;
+    background: rgba(15, 21, 36, 0.78);
+    border: 1px solid rgba(255, 224, 150, 0.28);
+    color: #f1f5f9;
     padding: 8px 13px;
-    border-radius: 999px;
+    border-radius: 14px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.14s ease, border-color 0.2s ease;
   }
+  .pill-btn:hover { border-color: rgba(255, 224, 150, 0.55); }
   .pill-btn:active { transform: scale(0.96); }
 
+  /* Màn hình mở đầu — làm kiểu thiệp có viền chỉ & tem nhỏ */
   #intro-screen {
     position: relative;
     z-index: 40;
     width: 100%;
-    max-width: 392px;
+    max-width: 386px;
   }
   .card {
-    background: linear-gradient(165deg, rgba(28, 34, 54, 0.96), rgba(16, 20, 34, 0.98));
-    border: 1px solid rgba(255, 209, 102, 0.42);
-    border-radius: 28px;
-    padding: 32px 24px;
+    position: relative;
+    background: linear-gradient(170deg, rgba(31, 24, 42, 0.95), rgba(15, 19, 33, 0.97));
+    border: 1px solid rgba(255, 214, 130, 0.34);
+    border-radius: 22px 28px 24px 26px;
+    padding: 28px 22px 26px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.12);
+    box-shadow:
+      0 26px 65px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
-  .badge-xmas {
-    display: inline-block;
+  /* Viền chỉ khâu nhẹ bên trong thiệp */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(255, 214, 130, 0.22);
+    border-radius: 17px 22px 19px 21px;
+    pointer-events: none;
+  }
+  .stamp-tag {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 11px;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    background: rgba(255, 209, 102, 0.12);
-    border: 1px solid rgba(255, 209, 102, 0.28);
-    padding: 5px 12px;
-    border-radius: 999px;
+    letter-spacing: 0.8px;
+    color: #fde68a;
+    background: rgba(255, 214, 130, 0.1);
+    border: 1px solid rgba(255, 214, 130, 0.26);
+    padding: 4px 11px;
+    border-radius: 6px;
+    transform: rotate(-1.5deg);
     margin-bottom: 14px;
     font-weight: 700;
   }
-  .emoji-top { font-size: 54px; line-height: 1.1; margin-bottom: 12px; }
+  .emoji-top {
+    position: relative;
+    z-index: 2;
+    font-size: 52px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  }
   h1 {
+    position: relative;
+    z-index: 2;
     font-family: 'Dancing Script', cursive;
-    font-size: 38px;
-    color: var(--gold);
+    font-size: 37px;
+    font-weight: 700;
+    color: #ffe08a;
     margin-bottom: 12px;
     line-height: 1.15;
-    text-shadow: 0 4px 18px rgba(255, 209, 102, 0.25);
+    text-shadow: 0 3px 16px rgba(255, 195, 90, 0.22);
   }
   p.desc {
-    font-size: 15px;
-    line-height: 1.65;
-    color: #dbe3f0;
+    position: relative;
+    z-index: 2;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #e2e8f0;
     margin-bottom: 24px;
   }
   .highlight {
-    color: var(--gold);
+    color: #ffe08a;
     font-weight: 700;
-    border-bottom: 1.5px dashed rgba(255, 209, 102, 0.75);
-    padding-bottom: 1px;
+    padding: 0 4px;
+    border-bottom: 2px solid rgba(255, 195, 90, 0.55);
   }
+
   .btn-main {
+    position: relative;
+    z-index: 2;
     display: block;
     width: 100%;
-    background: linear-gradient(95deg, var(--accent-1), var(--accent-2));
-    border: none;
+    background: linear-gradient(105deg, var(--accent-1), var(--accent-2));
+    border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 700;
-    padding: 15px 24px;
-    border-radius: 999px;
+    padding: 14px 22px;
+    border-radius: 16px;
     cursor: pointer;
-    box-shadow: 0 10px 28px rgba(255, 75, 114, 0.42);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(244, 162, 38, 0.22);
+    transition: transform 0.14s ease, filter 0.2s ease;
   }
-  .btn-main:active { opacity: 0.88; transform: scale(0.98); }
+  .btn-main:hover { filter: brightness(1.05); }
+  .btn-main:active { transform: scale(0.98); }
 
+  /* Không gian chính */
   #main-scene {
     display: none;
     position: relative;
     z-index: 40;
     text-align: center;
     width: 100%;
-    max-width: 420px;
+    max-width: 416px;
     flex-direction: column;
     align-items: center;
     margin-top: 38px;
-    padding-bottom: 20px;
+    padding-bottom: 24px;
   }
   .scene-title {
     font-family: 'Dancing Script', cursive;
     font-size: 36px;
-    color: var(--gold);
-    text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
-    margin-bottom: 4px;
+    color: #ffe08a;
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+    margin-bottom: 2px;
   }
-  .scene-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+  .scene-sub {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
 
+  /* Cây thông nhiều lớp + đèn nháy */
   .tree-wrap {
     position: relative;
-    width: 264px;
-    height: 304px;
+    width: 268px;
+    height: 308px;
     margin: 0 auto 12px;
-    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6));
   }
   .star {
     font-size: 38px;
     position: absolute;
     top: -8px;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.85));
+    transform: translateX(-50%) rotate(-4deg);
+    z-index: 7;
+    filter: drop-shadow(0 0 14px rgba(255, 220, 90, 0.9));
+    animation: starSway 2.8s ease-in-out infinite alternate;
   }
+  @keyframes starSway {
+    0% { transform: translateX(-50%) rotate(-5deg) scale(1); }
+    100% { transform: translateX(-50%) rotate(5deg) scale(1.06); }
+  }
+
   .layer {
     position: absolute;
     left: 50%;
@@ -181,55 +259,78 @@
     border-left: solid transparent;
     border-right: solid transparent;
   }
-  .l1 { top: 28px; border-left-width: 66px; border-right-width: 66px; border-bottom: 86px solid #198754; z-index: 4; }
-  .l2 { top: 82px; border-left-width: 92px; border-right-width: 92px; border-bottom: 106px solid #157347; z-index: 3; }
-  .l3 { top: 142px; border-left-width: 118px; border-right-width: 118px; border-bottom: 122px solid #0f5132; z-index: 2; }
+  .l1 { top: 28px; border-left-width: 64px; border-right-width: 64px; border-bottom: 84px solid #1e9e63; z-index: 4; }
+  .l2 { top: 82px; border-left-width: 90px; border-right-width: 90px; border-bottom: 104px solid #167d4e; z-index: 3; }
+  .l3 { top: 142px; border-left-width: 116px; border-right-width: 116px; border-bottom: 120px solid #105c39; z-index: 2; }
   .trunk {
     position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 44px;
+    width: 42px;
     height: 44px;
-    background: linear-gradient(180deg, #6f4527, #472914);
-    border-radius: 0 0 10px 10px;
+    background: linear-gradient(90deg, #4a2912, #784723, #4a2912);
+    border-radius: 0 0 9px 9px;
+  }
+
+  /* Đèn nhấp nháy nhỏ trên tán thông */
+  .bulb {
+    position: absolute;
+    z-index: 5;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: blinkBulb 1.5s infinite alternate;
+  }
+  .b1 { top: 68px; left: 106px; background: #ffd166; box-shadow: 0 0 8px #ffd166; animation-delay: 0s; }
+  .b2 { top: 76px; right: 104px; background: #ff6b8b; box-shadow: 0 0 8px #ff6b8b; animation-delay: 0.3s; }
+  .b3 { top: 122px; left: 126px; background: #72efdd; box-shadow: 0 0 8px #72efdd; animation-delay: 0.6s; }
+  .b4 { top: 168px; left: 96px; background: #ffd166; box-shadow: 0 0 8px #ffd166; animation-delay: 0.9s; }
+  .b5 { top: 178px; right: 98px; background: #ff9f1c; box-shadow: 0 0 8px #ff9f1c; animation-delay: 1.2s; }
+  .b6 { top: 232px; left: 122px; background: #ff6b8b; box-shadow: 0 0 8px #ff6b8b; animation-delay: 0.45s; }
+  @keyframes blinkBulb {
+    0% { opacity: 0.35; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1.2); }
   }
 
   .ornament {
     position: absolute;
-    z-index: 6;
+    z-index: 8;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.9);
+    border: 2px solid rgba(255, 255, 255, 0.88);
     font-size: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease;
   }
-  .ornament:active { transform: scale(0.9); }
-  .o1 { top: 82px; left: 114px; background: #ff4b72; }
-  .o2 { top: 136px; left: 82px; background: #ffb703; }
-  .o3 { top: 140px; right: 82px; background: #3a86ff; }
-  .o4 { top: 202px; left: 64px; background: #ff006e; }
-  .o5 { top: 206px; right: 64px; background: #8338ec; }
+  .ornament:active { transform: scale(0.88); }
+  .o1 { top: 82px; left: 116px; background: #e63956; transform: rotate(-6deg); }
+  .o2 { top: 136px; left: 82px; background: #f4a226; transform: rotate(5deg); }
+  .o3 { top: 140px; right: 82px; background: #3b82f6; transform: rotate(-4deg); }
+  .o4 { top: 202px; left: 64px; background: #ec4899; transform: rotate(6deg); }
+  .o5 { top: 206px; right: 64px; background: #8b5cf6; transform: rotate(-5deg); }
 
   .wish-box {
-    min-height: 42px;
+    min-height: 44px;
     width: 100%;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 209, 102, 0.24);
+    background: rgba(255, 248, 231, 0.06);
+    border: 1px solid rgba(255, 214, 130, 0.24);
     border-radius: 14px;
     padding: 9px 14px;
     font-size: 13.5px;
-    color: var(--gold);
+    color: #ffe08a;
     font-weight: 600;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
+    line-height: 1.45;
   }
 
   .action-row {
@@ -237,33 +338,36 @@
     gap: 10px;
     width: 100%;
     justify-content: center;
+    align-items: center;
     position: relative;
     min-height: 48px;
   }
   .btn-gift {
-    background: linear-gradient(90deg, #ffb703, #fb5607);
-    border: none;
+    background: linear-gradient(105deg, #f4a226, #e85d04);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     color: #fff;
     font-family: inherit;
     font-weight: 700;
     padding: 12px 22px;
-    border-radius: 999px;
+    border-radius: 15px;
     font-size: 15px;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(251, 86, 7, 0.38);
+    box-shadow: 0 8px 22px rgba(232, 93, 4, 0.36);
   }
   .btn-no {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #e2e8f0;
     font-family: inherit;
     font-weight: 700;
     padding: 12px 18px;
-    border-radius: 999px;
+    border-radius: 15px;
     font-size: 14px;
     cursor: pointer;
+    transition: transform 0.16s ease;
   }
 
+  /* Modal */
   .modal {
     display: none;
     position: fixed;
@@ -275,100 +379,122 @@
     padding: 16px;
   }
   .modal-box {
-    background: linear-gradient(165deg, #211c33, #151829);
-    border: 1px solid rgba(255, 209, 102, 0.45);
-    border-radius: 24px;
-    padding: 22px 20px;
+    background: linear-gradient(170deg, #221c33, #141828);
+    border: 1px solid rgba(255, 214, 130, 0.38);
+    border-radius: 22px;
+    padding: 22px 18px;
     max-width: 392px;
     width: 100%;
     text-align: center;
     max-height: 88vh;
     overflow-y: auto;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  }
+
+  /* Bức thư kiểu tờ giấy kem viết tay */
+  .paper-letter {
+    background: linear-gradient(180deg, #fffaf0, #f7edd7);
+    color: #2b2118;
+    border-radius: 14px;
+    padding: 16px 15px 14px;
+    margin: 12px 0 14px;
+    text-align: left;
+    box-shadow: inset 0 0 0 1px rgba(139, 94, 52, 0.2), 0 8px 20px rgba(0, 0, 0, 0.35);
+    position: relative;
   }
   .letter-img {
     width: 100%;
     max-height: 185px;
     object-fit: cover;
-    border-radius: 14px;
-    margin: 10px 0 6px;
+    border-radius: 10px;
+    margin-bottom: 10px;
     display: none;
-    border: 1px solid rgba(255,255,255,0.18);
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
   }
   .letter-body {
-    font-size: 15px;
-    line-height: 1.7;
-    color: #f8fafc;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: #2b2118;
     white-space: pre-line;
-    margin: 12px 0;
-    text-align: left;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 14px;
-    border-radius: 16px;
+    font-weight: 500;
   }
-  .sign { text-align: right; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+  .sign {
+    margin-top: 12px;
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+    font-size: 23px;
+    font-weight: 700;
+    color: #b43b4e;
+  }
 
   .field-label {
     display: block;
     text-align: left;
     font-size: 12px;
     color: #cbd5e1;
-    margin: 6px 0 4px;
-    font-weight: 600;
+    margin: 8px 0 4px;
+    font-weight: 700;
   }
   input, textarea, select {
     width: 100%;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
     padding: 10px 12px;
     border-radius: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-family: inherit;
     font-size: 14px;
   }
   select option {
-    background: #151829;
+    background: #141828;
     color: #fff;
   }
   input:focus, textarea:focus, select:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: #ffe08a;
   }
 
-  .preset-row {
+  .chip-row {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin: 6px 0 10px;
+    margin: 4px 0 8px;
   }
-  .preset-chip {
-    background: rgba(255, 209, 102, 0.12);
-    border: 1px solid rgba(255, 209, 102, 0.35);
-    color: var(--gold);
-    border-radius: 999px;
-    padding: 5px 10px;
+  .chip-btn {
+    background: rgba(255, 224, 138, 0.11);
+    border: 1px solid rgba(255, 224, 138, 0.3);
+    color: #ffe08a;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
   }
+  .chip-btn.active {
+    background: rgba(255, 224, 138, 0.26);
+    border-color: #ffe08a;
+  }
+
   .theme-row {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     justify-content: center;
-    margin: 6px 0 12px;
+    margin: 6px 0 10px;
   }
   .theme-dot {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.4);
+    border: 2px solid rgba(255, 255, 255, 0.35);
     cursor: pointer;
+    transition: transform 0.15s ease;
   }
   .theme-dot.active {
     border-color: #fff;
-    transform: scale(1.12);
+    transform: scale(1.14);
   }
 </style>
 </head>
@@ -388,10 +514,10 @@
 
 <div id="intro-screen">
   <div class="card">
-    <div class="badge-xmas">✨ Secret Christmas Gift ✨</div>
-    <div class="emoji-top">🎅🎁</div>
-    <h1>Ting Tong! Có Quà Noel Nè</h1>
-    <p class="desc">Một món quà Giáng sinh nhỏ xinh đang chờ <span class="highlight" id="intro-name">Cậu</span> mở ra. Bấm nút bên dưới để bước vào không gian Noel nhé!</p>
+    <div class="stamp-tag" id="intro-tag">✉️ NOEL · MÓN QUÀ NHỎ</div>
+    <div class="emoji-top" id="intro-emoji">🎅🎁</div>
+    <h1 id="intro-heading">Ting Tong! Có Quà Noel Nè</h1>
+    <p class="desc" id="intro-desc">Một món quà Giáng sinh nhỏ xinh đang chờ <span class="highlight" id="intro-name">Cậu</span> mở ra. Bấm nút bên dưới để bước vào không gian Noel nhé!</p>
     <button class="btn-main" type="button" onclick="goMain()">Mở Không Gian Giáng Sinh ✨</button>
   </div>
 </div>
@@ -406,6 +532,12 @@
     <div class="layer l2"></div>
     <div class="layer l3"></div>
     <div class="trunk"></div>
+    <span class="bulb b1"></span>
+    <span class="bulb b2"></span>
+    <span class="bulb b3"></span>
+    <span class="bulb b4"></span>
+    <span class="bulb b5"></span>
+    <span class="bulb b6"></span>
     <button class="ornament o1" type="button" onclick="pickWish(0)">🎄</button>
     <button class="ornament o2" type="button" onclick="pickWish(1)">❄️</button>
     <button class="ornament o3" type="button" onclick="pickWish(2)">🔔</button>
@@ -423,32 +555,49 @@
 
 <div class="modal" id="letter-modal">
   <div class="modal-box">
-    <h2 style="font-family:'Dancing Script',cursive; font-size:32px; color:#ffd166;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
-    <img id="letter-photo" class="letter-img" alt="Kỷ niệm">
-    <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, ấm áp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
-    <div class="sign" id="letter-sign">— Người gửi quà Noel</div>
+    <h2 style="font-family:'Dancing Script',cursive; font-size:32px; color:#ffe08a;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
+    <div class="paper-letter">
+      <img id="letter-photo" class="letter-img" alt="Kỷ niệm">
+      <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, ấm áp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
+      <div class="sign" id="letter-sign">— Người gửi quà Noel</div>
+    </div>
     <button class="btn-main" type="button" onclick="closeModal('letter-modal'); burstFx(130);">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
   </div>
 </div>
 
 <div class="modal" id="edit-modal">
   <div class="modal-box">
-    <h3 style="color:#ffd166; margin-bottom:10px; font-size:18px;">✏️ Tùy Chỉnh Món Quà</h3>
+    <h3 style="color:#ffe08a; margin-bottom:8px; font-size:18px;">✏️ Tùy Chỉnh Món Quà</h3>
 
-    <span class="field-label">Chọn tông màu nút & điểm nhấn</span>
-    <div class="theme-row">
-      <button type="button" class="theme-dot active" style="background:linear-gradient(135deg,#ff4b72,#ffb703)" onclick="pickTheme('#ff4b72','#ffb703',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#ff2a5f,#c9184a)" onclick="pickTheme('#ff2a5f','#ff758f',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#10b981,#fbbf24)" onclick="pickTheme('#10b981','#fbbf24',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="pickTheme('#6366f1','#f472b6',this)"></button>
+    <span class="field-label">Không khí nền</span>
+    <div class="chip-row" id="mood-row">
+      <button type="button" class="chip-btn active" onclick="pickMood('warm', this)">🕯️ Đêm Noel ấm</button>
+      <button type="button" class="chip-btn" onclick="pickMood('berry', this)">🍷 Đỏ rượu vang</button>
+      <button type="button" class="chip-btn" onclick="pickMood('frost', this)">❄️ Đêm tuyết xanh</button>
     </div>
 
-    <span class="field-label">Giai điệu Giáng sinh (có sẵn trên web)</span>
+    <span class="field-label">Tông màu nút bấm</span>
+    <div class="theme-row">
+      <button type="button" class="theme-dot active" style="background:linear-gradient(135deg,#e63956,#f4a226)" onclick="pickTheme('#e63956','#f4a226',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#d62839,#ff758f)" onclick="pickTheme('#d62839','#ff758f',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#15803d,#eab308)" onclick="pickTheme('#15803d','#eab308',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(135deg,#4f46e5,#ec4899)" onclick="pickTheme('#4f46e5','#ec4899',this)"></button>
+    </div>
+
+    <span class="field-label">Biểu tượng mở đầu</span>
+    <div class="chip-row" id="emoji-row">
+      <button type="button" class="chip-btn active" onclick="pickEmoji('🎅🎁', this)">🎅🎁</button>
+      <button type="button" class="chip-btn" onclick="pickEmoji('❄️🧸', this)">❄️🧸</button>
+      <button type="button" class="chip-btn" onclick="pickEmoji('💖🎄', this)">💖🎄</button>
+      <button type="button" class="chip-btn" onclick="pickEmoji('✨🎀', this)">✨🎀</button>
+    </div>
+
+    <span class="field-label">Nhạc nền Giáng sinh</span>
     <select id="sel-song" onchange="applySongChoice()">
       <option value="synth:jingle">🔔 Jingle Bells (Vui tươi, nhộn nhịp)</option>
       <option value="synth:wish">🎄 We Wish You a Merry Christmas (Rộn ràng)</option>
       <option value="synth:last">❄️ Last Christmas (Nhẹ nhàng, tình cảm)</option>
-      <option value="custom">🔗 Dùng link nhạc .mp3 riêng bên dưới</option>
+      <option value="custom">🔗 Link nhạc .mp3 riêng bên dưới</option>
     </select>
     <input id="inp-song-url" placeholder="Link .mp3 riêng (ví dụ ./noel.mp3 hoặc https://...)">
 
@@ -462,10 +611,10 @@
     <input id="inp-img" placeholder="Dán link ảnh https://...">
 
     <span class="field-label">Mẫu lời chúc nhanh</span>
-    <div class="preset-row">
-      <button type="button" class="preset-chip" onclick="setPreset('sweet')">💖 Ngọt ngào</button>
-      <button type="button" class="preset-chip" onclick="setPreset('funny')">😜 Hài hước</button>
-      <button type="button" class="preset-chip" onclick="setPreset('friend')">🎄 Bạn bè</button>
+    <div class="chip-row">
+      <button type="button" class="chip-btn" onclick="setPreset('sweet')">💖 Ngọt ngào</button>
+      <button type="button" class="chip-btn" onclick="setPreset('funny')">😜 Hài hước</button>
+      <button type="button" class="chip-btn" onclick="setPreset('friend')">🎄 Bạn bè</button>
     </div>
 
     <span class="field-label">Nội dung bức thư</span>
@@ -487,11 +636,16 @@ var WISHES = [
 
 var PRESETS = {
   sweet: "Noel này tuyết có rơi hay không cũng chẳng quan trọng, chỉ cần thấy cậu vui và bình yên là đã đủ ấm áp rồi. Chúc cậu mùa Giáng sinh thật rạng rỡ nhé! ❤️🎄",
-  funny: "Quà Noel xịn nhất hôm nay chính là... cái web này và một người luôn nhớ tới cậu. Đừng bấm nút 'Không nhận' nữa, nhận hết đi cho đỡ phí! 😜🎁",
+  funny: "Quà Noel xịn nhất hôm nay chính là... cái góc nhỏ này và một người luôn nhớ tới cậu. Đừng bấm nút 'Không nhận' nữa, nhận hết đi cho đỡ phí! 😜🎁",
   friend: "Chúc cậu một mùa Giáng sinh thật chill, ăn ngon ngủ kỹ, ví tiền rủng rỉnh và gặp toàn điều may mắn trong thời gian tới nhé! ❄️✨"
 };
 
-/* Bộ giai điệu Noel (tần số Hz, độ dài nốt tính bằng nhịp) */
+var MOODS = {
+  warm:  { top: "#1a0b14", mid: "#0c1220", bot: "#070a12" },
+  berry: { top: "#280916", mid: "#150a18", bot: "#09050c" },
+  frost: { top: "#09192c", mid: "#0b1628", bot: "#060b14" }
+};
+
 var TUNES = {
   jingle: {
     tempo: 250,
@@ -531,7 +685,10 @@ var TUNES = {
   }
 };
 
-var currentTheme = { c1: "#ff4b72", c2: "#ffb703" };
+var currentTheme = { c1: "#e63956", c2: "#f4a226" };
+var currentMood = "warm";
+var currentEmoji = "🎅🎁";
+
 var bgm = document.getElementById("bgm");
 var ac = null, tuneTimer = null, tuneIdx = 0;
 var songPlaying = false;
@@ -555,7 +712,6 @@ function playBellNote(freq, durSec) {
     if (ac.state === "suspended") ac.resume();
     var now = ac.currentTime;
 
-    /* Nốt chính ấm áp */
     var osc1 = ac.createOscillator();
     var g1 = ac.createGain();
     osc1.type = "sine";
@@ -568,7 +724,6 @@ function playBellNote(freq, durSec) {
     osc1.start(now);
     osc1.stop(now + durSec + 0.02);
 
-    /* Họa âm nhẹ kiểu chuông/hộp nhạc */
     var osc2 = ac.createOscillator();
     var g2 = ac.createGain();
     osc2.type = "triangle";
@@ -649,12 +804,32 @@ function applySongChoice() {
   if (songPlaying) startSong();
 }
 
+function pickMood(key, el) {
+  var m = MOODS[key] || MOODS.warm;
+  currentMood = key;
+  document.documentElement.style.setProperty("--bg-top", m.top);
+  document.documentElement.style.setProperty("--bg-mid", m.mid);
+  document.documentElement.style.setProperty("--bg-bot", m.bot);
+  var btns = document.querySelectorAll("#mood-row .chip-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  if (el) el.classList.add("active");
+}
+
 function pickTheme(c1, c2, el) {
   currentTheme = { c1: c1, c2: c2 };
   document.documentElement.style.setProperty("--accent-1", c1);
   document.documentElement.style.setProperty("--accent-2", c2);
   var dots = document.querySelectorAll(".theme-dot");
   for (var i = 0; i < dots.length; i++) dots[i].classList.remove("active");
+  if (el) el.classList.add("active");
+}
+
+function pickEmoji(em, el) {
+  currentEmoji = em;
+  var topEm = document.getElementById("intro-emoji");
+  if (topEm) topEm.textContent = em;
+  var btns = document.querySelectorAll("#emoji-row .chip-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
   if (el) el.classList.add("active");
 }
 
@@ -719,7 +894,7 @@ for (var i = 0; i < 65; i++) {
 
 function loopSnow() {
   sCtx.clearRect(0, 0, W, H);
-  sCtx.fillStyle = "rgba(255,255,255,0.75)";
+  sCtx.fillStyle = "rgba(255, 250, 238, 0.78)";
   sCtx.beginPath();
   for (var j = 0; j < flakes.length; j++) {
     var f = flakes[j];
@@ -736,7 +911,7 @@ loopSnow();
 
 var parts = [];
 function burstFx(n) {
-  var cols = [currentTheme.c1, currentTheme.c2, "#ffd166", "#00f5d4", "#ff758f", "#ffffff"];
+  var cols = [currentTheme.c1, currentTheme.c2, "#ffd166", "#72efdd", "#ff758f", "#ffffff"];
   for (var b = 0; b < 3; b++) {
     var cx = W * (0.25 + Math.random() * 0.5);
     var cy = H * (0.2 + Math.random() * 0.35);
@@ -810,6 +985,18 @@ function applyGift(d) {
     document.documentElement.style.setProperty("--accent-1", d.c1);
     document.documentElement.style.setProperty("--accent-2", d.c2);
   }
+  if (d.mood && MOODS[d.mood]) {
+    currentMood = d.mood;
+    var m = MOODS[d.mood];
+    document.documentElement.style.setProperty("--bg-top", m.top);
+    document.documentElement.style.setProperty("--bg-mid", m.mid);
+    document.documentElement.style.setProperty("--bg-bot", m.bot);
+  }
+  if (d.emoji) {
+    currentEmoji = d.emoji;
+    var topEm = document.getElementById("intro-emoji");
+    if (topEm) topEm.textContent = d.emoji;
+  }
   if (d.songType) {
     var sel = document.getElementById("sel-song");
     if (sel) sel.value = d.songType;
@@ -842,6 +1029,8 @@ function saveGift() {
     m: document.getElementById("inp-msg").value.trim(),
     c1: currentTheme.c1,
     c2: currentTheme.c2,
+    mood: currentMood,
+    emoji: currentEmoji,
     songType: sel ? sel.value : "synth:jingle",
     songCustom: customUrl
   };
