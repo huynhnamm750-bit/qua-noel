@@ -3,360 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas 3D — Món Quà Dành Riêng</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Merry Christmas — Món Quà Dành Riêng</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent-1: #ff3b6b;
+    --accent-1: #ff4d6d;
     --accent-2: #ffb703;
-    --gold: #ffe082;
-    --bg-1: #16091c;
-    --bg-2: #0a1124;
-    --bg-3: #040711;
-    --tree-1: #22b573;
-    --tree-2: #178f59;
-    --tree-3: #0f663e;
+    --gold: #ffd166;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%;
-    min-height: 100%;
-    background: var(--bg-3);
+    height: 100%;
+    background: #060913;
     color: #f8fafc;
     font-family: 'Quicksand', sans-serif;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
-  body {
-    background:
-      radial-gradient(circle at 50% 10%, rgba(255, 200, 110, 0.2), transparent 52%),
-      radial-gradient(circle at 18% 30%, rgba(255, 59, 107, 0.16), transparent 45%),
-      radial-gradient(circle at 82% 70%, rgba(56, 189, 248, 0.12), transparent 45%),
-      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    perspective: 1100px;
-    transition: background 0.5s ease;
-  }
-
-  #snow-canvas, #fx-canvas {
+  #scene-3d {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
+    z-index: 1;
+    touch-action: none;
+  }
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 12;
     pointer-events: none;
   }
-  #snow-canvas { z-index: 1; }
-  #fx-canvas { z-index: 30; }
 
   .top-bar {
     display: none;
     position: fixed;
-    top: 12px;
-    left: 12px;
-    right: 12px;
-    z-index: 40;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 25;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    pointer-events: none;
   }
-  .top-right { display: flex; gap: 7px; }
+  .top-bar > * { pointer-events: auto; }
+  .top-right { display: flex; gap: 8px; }
 
-  .pill-btn {
-    background: linear-gradient(180deg, rgba(34, 42, 68, 0.88), rgba(16, 21, 38, 0.92));
-    border: 1px solid rgba(255, 224, 130, 0.35);
-    color: #fff;
+  .glass-btn {
+    background: rgba(13, 18, 32, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f8fafc;
     padding: 8px 13px;
-    border-radius: 14px;
+    border-radius: 999px;
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 0 rgba(8, 11, 22, 0.9), 0 10px 20px rgba(0,0,0,0.45);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
   }
-  .pill-btn:active {
-    transform: translateY(3px);
-    box-shadow: 0 3px 0 rgba(8, 11, 22, 0.9), 0 5px 12px rgba(0,0,0,0.4);
+  .glass-btn:hover {
+    border-color: rgba(255, 209, 102, 0.45);
+    background: rgba(22, 30, 52, 0.8);
   }
+  .glass-btn:active { transform: scale(0.96); }
 
-  /* Khung sân khấu 3D xoay theo thao tác */
-  .stage-3d {
-    transform-style: preserve-3d;
-    transition: transform 0.18s ease-out;
-    will-change: transform;
-  }
-
-  /* Màn hình chào dạng hộp quà/thiệp nổi 3D */
+  /* Màn hình chào */
   #intro-screen {
     position: relative;
-    z-index: 45;
+    z-index: 20;
     width: 100%;
-    max-width: 386px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
   }
-  .card-3d {
-    position: relative;
-    transform-style: preserve-3d;
-    background: linear-gradient(160deg, rgba(40, 30, 58, 0.96), rgba(16, 20, 36, 0.98));
-    border: 1.5px solid rgba(255, 224, 130, 0.45);
+  .intro-card {
+    width: 100%;
+    max-width: 376px;
+    background: rgba(12, 16, 29, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 224, 150, 0.24);
     border-radius: 26px;
-    padding: 30px 22px 26px;
+    padding: 30px 24px 26px;
     text-align: center;
-    box-shadow:
-      0 12px 0 #0b0e1a,
-      0 28px 60px rgba(0, 0, 0, 0.8),
-      inset 0 2px 1px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
   }
-  /* Ánh sáng lướt bề mặt thẻ 3D */
-  .card-3d::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 25px;
-    background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, transparent 42%, rgba(255, 215, 110, 0.08) 100%);
-    pointer-events: none;
-  }
-  .layer-pop-sm { transform: translateZ(20px); }
-  .layer-pop-md { transform: translateZ(34px); }
-  .layer-pop-lg { transform: translateZ(48px); }
-
-  .stamp-3d {
+  .intro-tag {
     display: inline-block;
     font-size: 11px;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
     color: var(--gold);
-    background: rgba(255, 224, 130, 0.14);
-    border: 1px solid rgba(255, 224, 130, 0.38);
-    padding: 5px 12px;
+    background: rgba(255, 209, 102, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.25);
+    padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 14px;
     font-weight: 700;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
   }
-  .emoji-3d {
-    font-size: 58px;
-    line-height: 1.1;
+  .intro-emoji {
+    font-size: 50px;
+    line-height: 1.15;
     margin-bottom: 10px;
-    filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
-    animation: float3d 3s ease-in-out infinite;
   }
-  @keyframes float3d {
-    0%, 100% { transform: translateZ(48px) translateY(0px); }
-    50% { transform: translateZ(56px) translateY(-7px); }
-  }
-
   h1 {
     font-family: 'Dancing Script', cursive;
     font-size: 38px;
     color: var(--gold);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     line-height: 1.15;
-    text-shadow: 0 4px 0 rgba(70, 35, 10, 0.6), 0 8px 20px rgba(255, 200, 90, 0.35);
   }
   p.desc {
     font-size: 14.5px;
     line-height: 1.65;
-    color: #e2e8f0;
-    margin-bottom: 24px;
+    color: #cbd5e1;
+    margin-bottom: 22px;
   }
   .highlight {
-    color: var(--gold);
+    color: #fff;
     font-weight: 700;
-    border-bottom: 2px solid rgba(255, 224, 130, 0.65);
-    padding: 0 3px;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 1px;
   }
 
-  /* Nút bấm nổi khối 3D có đế nhấn xuống */
-  .btn-3d {
+  .btn-primary {
     display: block;
     width: 100%;
-    background: linear-gradient(180deg, var(--accent-2), var(--accent-1));
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(120deg, var(--accent-1), var(--accent-2));
+    border: none;
     color: #fff;
     font-family: inherit;
     font-size: 15.5px;
     font-weight: 700;
     padding: 14px 22px;
-    border-radius: 16px;
+    border-radius: 999px;
     cursor: pointer;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-    box-shadow:
-      0 6px 0 #7a1632,
-      0 14px 26px rgba(0, 0, 0, 0.55),
-      inset 0 2px 1px rgba(255, 255, 255, 0.4);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    box-shadow: 0 10px 26px rgba(255, 77, 109, 0.35);
+    transition: transform 0.15s ease, filter 0.2s ease;
   }
-  .btn-3d:active {
-    transform: translateZ(34px) translateY(4px);
-    box-shadow:
-      0 2px 0 #7a1632,
-      0 6px 14px rgba(0, 0, 0, 0.5),
-      inset 0 1px 1px rgba(255, 255, 255, 0.3);
-  }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: scale(0.98); }
 
-  /* Không gian chính 3D */
-  #main-scene {
+  /* HUD nổi trên nền cây thông 3D */
+  #hud-scene {
     display: none;
-    position: relative;
-    z-index: 45;
-    text-align: center;
-    width: 100%;
-    max-width: 416px;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
     flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    margin-top: 40px;
-    padding-bottom: 24px;
+    padding: 58px 16px 24px;
+  }
+  #hud-scene > * { pointer-events: auto; }
+
+  .header-block {
+    text-align: center;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
   }
   .scene-title {
     font-family: 'Dancing Script', cursive;
-    font-size: 37px;
+    font-size: 36px;
     color: var(--gold);
-    text-shadow: 0 3px 0 rgba(60, 30, 10, 0.7), 0 0 22px rgba(255, 215, 110, 0.45);
-    margin-bottom: 2px;
+    line-height: 1.15;
   }
   .scene-sub {
     font-size: 12.5px;
     color: #cbd5e1;
-    margin-bottom: 8px;
+    margin-top: 2px;
   }
 
-  /* Bệ tuyết 3D & Cây thông khối nón 3D */
-  .tree-stage {
-    position: relative;
-    width: 280px;
-    height: 324px;
-    margin: 0 auto 12px;
-    transform-style: preserve-3d;
-  }
-  .snow-base-3d {
-    position: absolute;
-    bottom: 6px;
-    left: 50%;
-    transform: translateX(-50%) rotateX(68deg);
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, #ffffff, #cbd5e1 65%, #64748b 100%);
-    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.75), inset 0 4px 12px rgba(255,255,255,0.9);
-    z-index: 1;
-  }
-
-  .star-3d {
-    font-size: 40px;
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%) translateZ(42px);
-    z-index: 12;
-    filter: drop-shadow(0 0 16px rgba(255, 220, 80, 0.95));
-    animation: spinStar 4s ease-in-out infinite;
-  }
-  @keyframes spinStar {
-    0%, 100% { transform: translateX(-50%) translateZ(42px) rotateY(-18deg) scale(1); }
-    50% { transform: translateX(-50%) translateZ(50px) rotateY(18deg) scale(1.08); }
-  }
-
-  /* Tán cây hình nón 3D tạo khối bằng gradient ánh sáng trái-phải */
-  .cone {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    border-radius: 0 0 28px 28px;
-  }
-  .c1 {
-    top: 28px;
-    width: 136px;
-    height: 92px;
-    background: linear-gradient(105deg, #4ade80 0%, var(--tree-1) 45%, #0b462b 100%);
-    transform: translateX(-50%) translateZ(28px);
-    filter: drop-shadow(0 10px 8px rgba(0,0,0,0.45));
-    z-index: 6;
-  }
-  .c2 {
-    top: 84px;
-    width: 188px;
-    height: 112px;
-    background: linear-gradient(105deg, #34d399 0%, var(--tree-2) 46%, #083822 100%);
-    transform: translateX(-50%) translateZ(20px);
-    filter: drop-shadow(0 12px 10px rgba(0,0,0,0.5));
-    z-index: 5;
-  }
-  .c3 {
-    top: 146px;
-    width: 240px;
-    height: 126px;
-    background: linear-gradient(105deg, #22c55e 0%, var(--tree-3) 48%, #062b1a 100%);
-    transform: translateX(-50%) translateZ(12px);
-    filter: drop-shadow(0 14px 12px rgba(0,0,0,0.55));
-    z-index: 4;
-  }
-  .trunk-3d {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateZ(8px);
-    width: 44px;
-    height: 46px;
-    background: linear-gradient(90deg, #9c6644 0%, #6f4527 45%, #3b200e 100%);
-    border-radius: 4px 4px 12px 12px;
-    box-shadow: 0 8px 14px rgba(0,0,0,0.6);
-    z-index: 3;
-  }
-
-  /* Quả châu cầu thủy tinh 3D bóng loáng */
-  .orb-3d {
-    position: absolute;
-    z-index: 15;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: none;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow:
-      inset -5px -6px 10px rgba(0, 0, 0, 0.5),
-      inset 4px 4px 8px rgba(255, 255, 255, 0.65),
-      0 8px 14px rgba(0, 0, 0, 0.55);
-    transition: transform 0.14s ease;
-  }
-  .orb-3d:active { transform: translateZ(46px) scale(0.9); }
-  .o1 { top: 82px; left: 121px; background: radial-gradient(circle at 30% 30%, #ff8fa3, #d90429); transform: translateZ(38px); }
-  .o2 { top: 138px; left: 84px; background: radial-gradient(circle at 30% 30%, #ffe66d, #f77f00); transform: translateZ(34px); }
-  .o3 { top: 142px; right: 84px; background: radial-gradient(circle at 30% 30%, #90e0ef, #0077b6); transform: translateZ(34px); }
-  .o4 { top: 204px; left: 66px; background: radial-gradient(circle at 30% 30%, #ffccd5, #c9184a); transform: translateZ(28px); }
-  .o5 { top: 208px; right: 66px; background: radial-gradient(circle at 30% 30%, #e0aaff, #7209b7); transform: translateZ(28px); }
-
-  .wish-box-3d {
-    min-height: 46px;
+  .bottom-block {
     width: 100%;
-    background: linear-gradient(180deg, rgba(35, 42, 68, 0.85), rgba(18, 23, 40, 0.92));
-    border: 1px solid rgba(255, 224, 130, 0.34);
+    max-width: 392px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .wish-pill {
+    width: 100%;
+    min-height: 44px;
+    background: rgba(13, 18, 32, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 209, 102, 0.25);
     border-radius: 16px;
-    padding: 10px 14px;
-    font-size: 13.5px;
+    padding: 9px 14px;
+    font-size: 13px;
     color: var(--gold);
     font-weight: 600;
-    margin-bottom: 14px;
+    text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 0 #090c17, 0 12px 22px rgba(0,0,0,0.5);
   }
-
   .action-row {
     display: flex;
     gap: 10px;
@@ -364,76 +214,68 @@
     justify-content: center;
     align-items: center;
     position: relative;
-    min-height: 50px;
+    min-height: 48px;
   }
-  .btn-gift-3d {
-    background: linear-gradient(180deg, #ffb703, #e85d04);
-    border: 1px solid rgba(255,255,255,0.35);
+  .btn-letter {
+    background: linear-gradient(120deg, #ffb703, #fb5607);
+    border: none;
     color: #fff;
     font-family: inherit;
     font-weight: 700;
     padding: 12px 22px;
-    border-radius: 15px;
-    font-size: 15px;
+    border-radius: 999px;
+    font-size: 14.5px;
     cursor: pointer;
-    box-shadow: 0 5px 0 #9a3412, 0 12px 22px rgba(232, 93, 4, 0.4), inset 0 2px 1px rgba(255,255,255,0.4);
+    box-shadow: 0 8px 22px rgba(251, 86, 7, 0.35);
   }
-  .btn-gift-3d:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #9a3412, 0 6px 12px rgba(232, 93, 4, 0.35);
-  }
-  .btn-no-3d {
-    background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07));
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #f1f5f9;
+  .btn-dodge {
+    background: rgba(15, 20, 36, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
     font-family: inherit;
     font-weight: 700;
     padding: 12px 18px;
-    border-radius: 15px;
-    font-size: 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
     cursor: pointer;
-    box-shadow: 0 5px 0 rgba(10, 14, 26, 0.85);
     transition: transform 0.16s ease;
   }
 
-  /* Modal 3D bật nổi */
+  /* Modal thư & tùy chỉnh */
   .modal {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 65;
-    background: rgba(3, 5, 11, 0.85);
+    z-index: 40;
+    background: rgba(4, 6, 12, 0.78);
+    backdrop-filter: blur(6px);
     align-items: center;
     justify-content: center;
     padding: 16px;
-    perspective: 1000px;
   }
-  .modal-box-3d {
-    background: linear-gradient(165deg, #27203d, #14182b);
-    border: 1.5px solid rgba(255, 224, 130, 0.45);
+  .modal-card {
+    background: #131829;
+    border: 1px solid rgba(255, 209, 102, 0.28);
     border-radius: 24px;
     padding: 22px 18px;
-    max-width: 394px;
+    max-width: 390px;
     width: 100%;
     text-align: center;
     max-height: 88vh;
     overflow-y: auto;
-    box-shadow: 0 10px 0 #090c16, 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255,255,255,0.18);
-    animation: popModal3d 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  }
-  @keyframes popModal3d {
-    0% { opacity: 0; transform: rotateX(22deg) scale(0.86) translateY(20px); }
-    100% { opacity: 1; transform: rotateX(0deg) scale(1) translateY(0); }
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
   }
 
-  .paper-3d {
-    background: linear-gradient(180deg, #fffdf7, #f5e8cc);
-    color: #2b2118;
+  /* Trang thư giấy kem gọn gàng */
+  .letter-sheet {
+    background: #fbf3e4;
+    color: #261e17;
     border-radius: 16px;
     padding: 16px 15px 14px;
-    margin: 12px 0 15px;
+    margin: 12px 0 14px;
     text-align: left;
-    box-shadow: 0 6px 0 #cbb894, 0 14px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   }
   .letter-img {
     width: 100%;
@@ -442,21 +284,18 @@
     border-radius: 10px;
     margin-bottom: 10px;
     display: none;
-    border: 3px solid #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
   .letter-body {
     font-size: 14.5px;
     line-height: 1.72;
-    color: #2b2118;
+    color: #261e17;
     white-space: pre-line;
-    font-weight: 600;
   }
-  .sign {
+  .letter-sign {
     margin-top: 12px;
     text-align: right;
     font-family: 'Dancing Script', cursive;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
     color: #c9184a;
   }
@@ -465,23 +304,22 @@
     display: block;
     text-align: left;
     font-size: 12px;
-    color: #cbd5e1;
+    color: #94a3b8;
     margin: 8px 0 4px;
     font-weight: 700;
   }
   input, textarea, select {
     width: 100%;
-    background: rgba(10, 14, 26, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #fff;
     padding: 10px 12px;
     border-radius: 12px;
     margin-bottom: 6px;
     font-family: inherit;
     font-size: 14px;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.45);
   }
-  select option { background: #14182b; color: #fff; }
+  select option { background: #131829; color: #fff; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
 
   .chip-row {
@@ -491,8 +329,8 @@
     margin: 4px 0 8px;
   }
   .chip-btn {
-    background: linear-gradient(180deg, rgba(255, 224, 130, 0.18), rgba(255, 224, 130, 0.08));
-    border: 1px solid rgba(255, 224, 130, 0.34);
+    background: rgba(255, 209, 102, 0.1);
+    border: 1px solid rgba(255, 209, 102, 0.26);
     color: var(--gold);
     border-radius: 10px;
     padding: 6px 10px;
@@ -500,11 +338,10 @@
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgba(10, 12, 22, 0.8);
   }
   .chip-btn.active {
-    background: linear-gradient(180deg, rgba(255, 224, 130, 0.36), rgba(255, 224, 130, 0.18));
-    border-color: #fff;
+    background: rgba(255, 209, 102, 0.24);
+    border-color: var(--gold);
     color: #fff;
   }
 
@@ -515,113 +352,87 @@
     margin: 6px 0 10px;
   }
   .theme-dot {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     cursor: pointer;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.5);
   }
   .theme-dot.active {
     border-color: #fff;
-    transform: scale(1.14);
+    transform: scale(1.12);
   }
 </style>
 </head>
 <body>
 
-<canvas id="snow-canvas"></canvas>
+<div id="scene-3d"></div>
 <canvas id="fx-canvas"></canvas>
 <audio id="bgm" loop preload="auto"></audio>
 
 <div class="top-bar" id="top-bar">
-  <button class="pill-btn" id="music-toggle" type="button" onclick="toggleSong()">🔇 Nhạc</button>
+  <button class="glass-btn" id="music-toggle" type="button" onclick="toggleSong()">🔇 Nhạc</button>
   <div class="top-right">
-    <button class="pill-btn" type="button" onclick="burstFx(75)">🎆 Pháo hoa</button>
-    <button class="pill-btn" type="button" onclick="showModal('edit-modal')">✏️ Tùy chỉnh 3D</button>
+    <button class="glass-btn" type="button" onclick="burstFx(70)">🎆 Pháo hoa</button>
+    <button class="glass-btn" type="button" onclick="showModal('edit-modal')">✏️ Tùy chỉnh</button>
   </div>
 </div>
 
-<div id="intro-screen" class="stage-3d">
-  <div class="card-3d">
-    <div class="stamp-3d layer-pop-sm">✨ 3D CHRISTMAS EDITION ✨</div>
-    <div class="emoji-3d layer-pop-lg" id="intro-emoji">🎅🎁</div>
-    <h1 class="layer-pop-md">Ting Tong! Có Quà Noel Nè</h1>
-    <p class="desc layer-pop-sm">Một món quà Giáng sinh 3D nhỏ xinh đang chờ <span class="highlight" id="intro-name">Cậu</span> mở ra. Bấm nút bên dưới hoặc kéo nhẹ để xoay nhé!</p>
-    <button class="btn-3d layer-pop-md" type="button" onclick="goMain()">Mở Không Gian 3D ✨</button>
+<div id="intro-screen">
+  <div class="intro-card">
+    <div class="intro-tag">✨ Christmas Gift ✨</div>
+    <div class="intro-emoji" id="intro-emoji">🎅🎁</div>
+    <h1>Ting Tong! Có Quà Noel Nè</h1>
+    <p class="desc">Một món quà Giáng sinh nhỏ xinh đang chờ <span class="highlight" id="intro-name">Cậu</span> mở ra. Bấm nút bên dưới để bước vào không gian Noel nhé!</p>
+    <button class="btn-primary" type="button" onclick="goMain()">Mở Không Gian Giáng Sinh ✨</button>
   </div>
 </div>
 
-<div id="main-scene" class="stage-3d">
-  <div class="scene-title">Merry Christmas, <span id="main-name">Cậu</span>!</div>
-  <div class="scene-sub">Chạm quả cầu 3D để mở lời nhắn · Kéo nhẹ để xoay góc nhìn</div>
-
-  <div class="tree-stage">
-    <div class="snow-base-3d"></div>
-    <div class="star-3d">⭐</div>
-    <div class="cone c1"></div>
-    <div class="cone c2"></div>
-    <div class="cone c3"></div>
-    <div class="trunk-3d"></div>
-    <button class="orb-3d o1" type="button" onclick="pickWish(0)">🎄</button>
-    <button class="orb-3d o2" type="button" onclick="pickWish(1)">❄️</button>
-    <button class="orb-3d o3" type="button" onclick="pickWish(2)">🔔</button>
-    <button class="orb-3d o4" type="button" onclick="pickWish(3)">🧸</button>
-    <button class="orb-3d o5" type="button" onclick="pickWish(4)">💖</button>
+<div id="hud-scene">
+  <div class="header-block">
+    <div class="scene-title">Merry Christmas, <span id="main-name">Cậu</span>!</div>
+    <div class="scene-sub">Vuốt ngang để xoay cây thông · Chạm quả châu để đổi lời chúc</div>
   </div>
 
-  <div class="wish-box-3d" id="wish-toast">Chạm thử một quả cầu thủy tinh trên cây thông nhé 🎄</div>
-
-  <div class="action-row">
-    <button class="btn-gift-3d" type="button" onclick="showModal('letter-modal')">💌 Mở Thư Bí Mật</button>
-    <button class="btn-no-3d" id="run-btn" type="button" onclick="moveNo()">Không nhận 😜</button>
+  <div class="bottom-block">
+    <div class="wish-pill" id="wish-toast">Chạm vào quả châu trên cây thông 3D nhé 🎄</div>
+    <div class="action-row">
+      <button class="btn-letter" type="button" onclick="showModal('letter-modal')">💌 Mở Thư Bí Mật</button>
+      <button class="btn-dodge" id="run-btn" type="button" onclick="moveNo()">Không nhận 😜</button>
+    </div>
   </div>
 </div>
 
 <div class="modal" id="letter-modal">
-  <div class="modal-box-3d">
-    <h2 style="font-family:'Dancing Script',cursive; font-size:33px; color:#ffe082;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
-    <div class="paper-3d">
+  <div class="modal-card">
+    <h2 style="font-family:'Dancing Script',cursive; font-size:32px; color:#ffd166;">Gửi <span id="letter-name">Cậu</span> 🎄</h2>
+    <div class="letter-sheet">
       <img id="letter-photo" class="letter-img" alt="Kỷ niệm">
       <div class="letter-body" id="letter-text">Giáng sinh an lành nhé! Chúc cậu luôn vui vẻ, ấm áp, mọi điều ước trong mùa đông này đều thành hiện thực và luôn có thật nhiều niềm vui bên cạnh. ❄️✨</div>
-      <div class="sign" id="letter-sign">— Người gửi quà Noel</div>
+      <div class="letter-sign" id="letter-sign">— Người gửi quà Noel</div>
     </div>
-    <button class="btn-3d" type="button" onclick="closeModal('letter-modal'); burstFx(135);">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
+    <button class="btn-primary" type="button" onclick="closeModal('letter-modal'); burstFx(130);">Thả Tim & Bắn Pháo Hoa 🎆❤️</button>
   </div>
 </div>
 
 <div class="modal" id="edit-modal">
-  <div class="modal-box-3d">
-    <h3 style="color:#ffe082; margin-bottom:8px; font-size:18px;">🎛️ Tùy Chỉnh Giao Diện 3D</h3>
+  <div class="modal-card">
+    <h3 style="color:#ffd166; margin-bottom:8px; font-size:18px;">✏️ Tùy Chỉnh Món Quà</h3>
 
-    <span class="field-label">Không gian & chất liệu 3D</span>
-    <div class="chip-row" id="mood-row">
-      <button type="button" class="chip-btn active" onclick="pickMood('crystal', this)">💎 Đêm pha lê</button>
-      <button type="button" class="chip-btn" onclick="pickMood('velvet', this)">🍷 Nhung đỏ Noel</button>
-      <button type="button" class="chip-btn" onclick="pickMood('aurora', this)">🌌 Cực quang tuyết</button>
-    </div>
-
-    <span class="field-label">Góc xoay 3D tương tác</span>
-    <div class="chip-row" id="tilt-row">
-      <button type="button" class="chip-btn active" onclick="setTiltPower(14, this)">🔄 Xoay mượt (Vừa)</button>
-      <button type="button" class="chip-btn" onclick="setTiltPower(24, this)">🎢 Xoay sâu (Mạnh)</button>
-      <button type="button" class="chip-btn" onclick="setTiltPower(0, this)">📌 Cố định góc</button>
-    </div>
-
-    <span class="field-label">Tông màu nút nổi 3D</span>
+    <span class="field-label">Tông màu điểm nhấn</span>
     <div class="theme-row">
-      <button type="button" class="theme-dot active" style="background:linear-gradient(180deg,#ffb703,#ff3b6b)" onclick="pickTheme('#ff3b6b','#ffb703',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(180deg,#ff758f,#d90429)" onclick="pickTheme('#d90429','#ff758f',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(180deg,#eab308,#15803d)" onclick="pickTheme('#15803d','#eab308',this)"></button>
-      <button type="button" class="theme-dot" style="background:linear-gradient(180deg,#38bdf8,#6366f1)" onclick="pickTheme('#6366f1','#38bdf8',this)"></button>
+      <button type="button" class="theme-dot active" style="background:linear-gradient(120deg,#ff4d6d,#ffb703)" onclick="pickTheme('#ff4d6d','#ffb703',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(120deg,#e63946,#ff758f)" onclick="pickTheme('#e63946','#ff758f',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(120deg,#10b981,#fbbf24)" onclick="pickTheme('#10b981','#fbbf24',this)"></button>
+      <button type="button" class="theme-dot" style="background:linear-gradient(120deg,#6366f1,#ec4899)" onclick="pickTheme('#6366f1','#ec4899',this)"></button>
     </div>
 
-    <span class="field-label">Biểu tượng 3D mở đầu</span>
+    <span class="field-label">Biểu tượng mở đầu</span>
     <div class="chip-row" id="emoji-row">
       <button type="button" class="chip-btn active" onclick="pickEmoji('🎅🎁', this)">🎅🎁</button>
       <button type="button" class="chip-btn" onclick="pickEmoji('❄️🧸', this)">❄️🧸</button>
       <button type="button" class="chip-btn" onclick="pickEmoji('💖🎄', this)">💖🎄</button>
-      <button type="button" class="chip-btn" onclick="pickEmoji('🔮✨', this)">🔮✨</button>
+      <button type="button" class="chip-btn" onclick="pickEmoji('✨🎀', this)">✨🎀</button>
     </div>
 
     <span class="field-label">Nhạc nền Giáng sinh</span>
@@ -629,7 +440,7 @@
       <option value="synth:jingle">🔔 Jingle Bells (Vui tươi, nhộn nhịp)</option>
       <option value="synth:wish">🎄 We Wish You a Merry Christmas (Rộn ràng)</option>
       <option value="synth:last">❄️ Last Christmas (Nhẹ nhàng, tình cảm)</option>
-      <option value="custom">🔗 Link nhạc .mp3 riêng bên dưới</option>
+      <option value="custom">🔗 Link nhạc .mp3 riêng (VD: ./noel.mp3)</option>
     </select>
     <input id="inp-song-url" placeholder="Link .mp3 riêng (ví dụ ./noel.mp3)">
 
@@ -652,11 +463,12 @@
     <span class="field-label">Nội dung bức thư</span>
     <textarea id="inp-msg" rows="4" placeholder="Nhập lời chúc Giáng sinh của bạn..."></textarea>
 
-    <button class="btn-3d" type="button" onclick="saveGift()" style="margin-bottom:10px;">🔗 Lưu & Copy Link Tặng</button>
-    <button class="pill-btn" type="button" onclick="closeModal('edit-modal')" style="width:100%;">Đóng</button>
+    <button class="btn-primary" type="button" onclick="saveGift()" style="margin-bottom:8px;">🔗 Lưu & Copy Link Tặng</button>
+    <button class="glass-btn" type="button" onclick="closeModal('edit-modal')" style="width:100%;">Đóng</button>
   </div>
 </div>
 
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
 var WISHES = [
   "✨ Chúc cậu một mùa Giáng sinh ấm áp và ngập tràn tiếng cười!",
@@ -668,14 +480,8 @@ var WISHES = [
 
 var PRESETS = {
   sweet: "Noel này tuyết có rơi hay không cũng chẳng quan trọng, chỉ cần thấy cậu vui và bình yên là đã đủ ấm áp rồi. Chúc cậu mùa Giáng sinh thật rạng rỡ nhé! ❤️🎄",
-  funny: "Quà Noel xịn nhất hôm nay chính là... cái mô hình 3D này và một người luôn nhớ tới cậu. Đừng bấm nút 'Không nhận' nữa, nhận hết đi cho đỡ phí! 😜🎁",
+  funny: "Quà Noel xịn nhất hôm nay chính là... cây thông 3D này và một người luôn nhớ tới cậu. Đừng bấm nút 'Không nhận' nữa, nhận hết đi cho đỡ phí! 😜🎁",
   friend: "Chúc cậu một mùa Giáng sinh thật chill, ăn ngon ngủ kỹ, ví tiền rủng rỉnh và gặp toàn điều may mắn trong thời gian tới nhé! ❄️✨"
-};
-
-var MOODS = {
-  crystal: { b1: "#16091c", b2: "#0a1124", b3: "#040711", t1: "#22b573", t2: "#178f59", t3: "#0f663e" },
-  velvet:  { b1: "#2b0816", b2: "#160818", b3: "#08030a", t1: "#2ec4b6", t2: "#1b9aaa", t3: "#116979" },
-  aurora:  { b1: "#071e26", b2: "#0b192c", b3: "#040914", t1: "#34d399", t2: "#059669", t3: "#065f46" }
 };
 
 var TUNES = {
@@ -717,40 +523,217 @@ var TUNES = {
   }
 };
 
-var currentTheme = { c1: "#ff3b6b", c2: "#ffb703" };
-var currentMood = "crystal";
+var currentTheme = { c1: "#ff4d6d", c2: "#ffb703" };
 var currentEmoji = "🎅🎁";
-var tiltPower = 14;
 
-/* Xoay 3D tương tác khi kéo tay hoặc rê chuột */
-function applyTilt(clientX, clientY) {
-  if (!tiltPower) return;
-  var nx = (clientX / (window.innerWidth || 390) - 0.5) * 2;
-  var ny = (clientY / (window.innerHeight || 844) - 0.5) * 2;
-  var rx = (-ny * tiltPower).toFixed(2);
-  var ry = (nx * tiltPower).toFixed(2);
-  var stages = document.querySelectorAll(".stage-3d");
-  for (var i = 0; i < stages.length; i++) {
-    stages[i].style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
-  }
-}
-function resetTilt() {
-  var stages = document.querySelectorAll(".stage-3d");
-  for (var i = 0; i < stages.length; i++) {
-    stages[i].style.transform = "rotateX(0deg) rotateY(0deg)";
-  }
-}
-document.addEventListener("mousemove", function(e) {
-  applyTilt(e.clientX, e.clientY);
+/* --- THREE.JS 3D SCENE --- */
+var container3d = document.getElementById("scene-3d");
+var scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x060913, 0.045);
+
+var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 2.1, 7.6);
+camera.lookAt(0, 1.55, 0);
+
+var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container3d.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x8fa8d8, 0.85));
+var keyLight = new THREE.DirectionalLight(0xfff0c2, 1.6);
+keyLight.position.set(4, 7, 5);
+scene.add(keyLight);
+var rimLight = new THREE.DirectionalLight(0xff5d8f, 0.75);
+rimLight.position.set(-5, 3, -4);
+scene.add(rimLight);
+var warmPoint = new THREE.PointLight(0xffb703, 1.8, 9);
+warmPoint.position.set(0, 2.2, 2.2);
+scene.add(warmPoint);
+
+/* Mặt đất tuyết */
+var ground = new THREE.Mesh(
+  new THREE.CylinderGeometry(3.4, 3.6, 0.22, 48),
+  new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.75, metalness: 0.05 })
+);
+ground.position.y = -0.15;
+scene.add(ground);
+
+/* Nhóm cây thông 3D xoay được */
+var treeGroup = new THREE.Group();
+scene.add(treeGroup);
+
+var trunk = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.24, 0.34, 0.75, 20),
+  new THREE.MeshStandardMaterial({ color: 0x5c361c, roughness: 0.9 })
+);
+trunk.position.y = 0.35;
+treeGroup.add(trunk);
+
+var tiers = [
+  { r: 1.55, h: 1.45, y: 1.25, col: 0x0f6b3e },
+  { r: 1.22, h: 1.30, y: 2.05, col: 0x15804b },
+  { r: 0.90, h: 1.15, y: 2.75, col: 0x1b9659 },
+  { r: 0.58, h: 0.95, y: 3.35, col: 0x22ad67 }
+];
+tiers.forEach(function(t) {
+  var cone = new THREE.Mesh(
+    new THREE.ConeGeometry(t.r, t.h, 28),
+    new THREE.MeshStandardMaterial({ color: t.col, roughness: 0.65, metalness: 0.08 })
+  );
+  cone.position.y = t.y;
+  treeGroup.add(cone);
 });
-document.addEventListener("touchmove", function(e) {
-  if (e.touches && e.touches[0]) {
-    applyTilt(e.touches[0].clientX, e.touches[0].clientY);
-  }
-}, { passive: true });
-document.addEventListener("touchend", resetTilt);
-document.addEventListener("mouseleave", resetTilt);
 
+/* Ngôi sao đỉnh cây */
+var starMesh = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.28, 0),
+  new THREE.MeshStandardMaterial({
+    color: 0xffd166,
+    emissive: 0xffa500,
+    emissiveIntensity: 0.75,
+    roughness: 0.25,
+    metalness: 0.6
+  })
+);
+starMesh.position.y = 4.02;
+treeGroup.add(starMesh);
+
+/* Đèn nháy quanh cây */
+var bulbs = [];
+var bulbColors = [0xff4d6d, 0xffd166, 0x4cc9f0, 0xffe5ec, 0xff9f1c];
+for (var b = 0; b < 32; b++) {
+  var p = b / 31;
+  var yPos = 0.85 + p * 2.65;
+  var rad = (1.42 - p * 0.92);
+  var ang = b * 1.15;
+  var bm = new THREE.Mesh(
+    new THREE.SphereGeometry(0.055, 12, 12),
+    new THREE.MeshStandardMaterial({
+      color: bulbColors[b % bulbColors.length],
+      emissive: bulbColors[b % bulbColors.length],
+      emissiveIntensity: 0.85,
+      roughness: 0.2
+    })
+  );
+  bm.position.set(Math.cos(ang) * rad, yPos, Math.sin(ang) * rad);
+  treeGroup.add(bm);
+  bulbs.push({ mesh: bm, phase: b * 0.5 });
+}
+
+/* 5 quả châu tương tác bấm chọn lời chúc */
+var ornamentMeshes = [];
+var orbSpecs = [
+  { y: 1.35, ang: 0.3,  col: 0xff2a55 },
+  { y: 1.95, ang: 2.1,  col: 0xffb703 },
+  { y: 2.45, ang: 4.0,  col: 0x3a86ff },
+  { y: 2.90, ang: 5.3,  col: 0xff006e },
+  { y: 1.55, ang: 3.4,  col: 0x9b5de5 }
+];
+orbSpecs.forEach(function(o, idx) {
+  var r = 1.18 - (o.y - 1.2) * 0.25;
+  var orb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.145, 20, 20),
+    new THREE.MeshStandardMaterial({
+      color: o.col,
+      roughness: 0.18,
+      metalness: 0.45
+    })
+  );
+  orb.position.set(Math.cos(o.ang) * r, o.y, Math.sin(o.ang) * r);
+  orb.userData.wishIdx = idx;
+  treeGroup.add(orb);
+  ornamentMeshes.push(orb);
+});
+
+/* Tuyết 3D rơi xung quanh */
+var snowCount = 420;
+var snowGeo = new THREE.BufferGeometry();
+var snowPos = new Float32Array(snowCount * 3);
+for (var s = 0; s < snowCount; s++) {
+  snowPos[s * 3] = (Math.random() - 0.5) * 14;
+  snowPos[s * 3 + 1] = Math.random() * 8;
+  snowPos[s * 3 + 2] = (Math.random() - 0.5) * 14;
+}
+snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
+var snowPoints = new THREE.Points(
+  snowGeo,
+  new THREE.PointsMaterial({ color: 0xffffff, size: 0.085, transparent: true, opacity: 0.82 })
+);
+scene.add(snowPoints);
+
+/* Kéo xoay cây thông & chạm chọn quả châu */
+var isDragging = false, prevX = 0, movedDist = 0, autoSpin = true;
+var raycaster = new THREE.Raycaster();
+var pointer = new THREE.Vector2();
+
+function pickOrnamentAt(clientX, clientY) {
+  var rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  var hits = raycaster.intersectObjects(ornamentMeshes, false);
+  if (hits.length > 0) {
+    var idx = hits[0].object.userData.wishIdx;
+    var el = document.getElementById("wish-toast");
+    if (el && WISHES[idx]) el.textContent = WISHES[idx];
+    burstFx(28);
+  }
+}
+
+renderer.domElement.addEventListener("pointerdown", function(e) {
+  isDragging = true;
+  autoSpin = false;
+  prevX = e.clientX;
+  movedDist = 0;
+});
+window.addEventListener("pointermove", function(e) {
+  if (!isDragging) return;
+  var dx = e.clientX - prevX;
+  prevX = e.clientX;
+  movedDist += Math.abs(dx);
+  treeGroup.rotation.y += dx * 0.012;
+});
+window.addEventListener("pointerup", function(e) {
+  if (!isDragging) return;
+  isDragging = false;
+  if (movedDist < 6) {
+    pickOrnamentAt(e.clientX, e.clientY);
+  }
+});
+
+var clock = new THREE.Clock();
+function render3D() {
+  requestAnimationFrame(render3D);
+  var t = clock.getElapsedTime();
+
+  if (autoSpin) {
+    treeGroup.rotation.y += 0.0055;
+  }
+  starMesh.rotation.y = t * 1.4;
+
+  for (var i = 0; i < bulbs.length; i++) {
+    var b = bulbs[i];
+    b.mesh.material.emissiveIntensity = 0.45 + 0.65 * Math.sin(t * 3.2 + b.phase);
+  }
+
+  var sp = snowGeo.attributes.position.array;
+  for (var k = 0; k < snowCount; k++) {
+    sp[k * 3 + 1] -= 0.016;
+    sp[k * 3] += Math.sin(t + k) * 0.004;
+    if (sp[k * 3 + 1] < -0.2) {
+      sp[k * 3 + 1] = 7.5;
+    }
+  }
+  snowGeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+render3D();
+
+/* --- NHẠC NOEL --- */
 var bgm = document.getElementById("bgm");
 var ac = null, tuneTimer = null, tuneIdx = 0;
 var songPlaying = false;
@@ -858,29 +841,6 @@ function applySongChoice() {
   if (songPlaying) startSong();
 }
 
-function pickMood(key, el) {
-  var m = MOODS[key] || MOODS.crystal;
-  currentMood = key;
-  var r = document.documentElement.style;
-  r.setProperty("--bg-1", m.b1);
-  r.setProperty("--bg-2", m.b2);
-  r.setProperty("--bg-3", m.b3);
-  r.setProperty("--tree-1", m.t1);
-  r.setProperty("--tree-2", m.t2);
-  r.setProperty("--tree-3", m.t3);
-  var btns = document.querySelectorAll("#mood-row .chip-btn");
-  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
-  if (el) el.classList.add("active");
-}
-
-function setTiltPower(val, el) {
-  tiltPower = val;
-  if (!val) resetTilt();
-  var btns = document.querySelectorAll("#tilt-row .chip-btn");
-  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
-  if (el) el.classList.add("active");
-}
-
 function pickTheme(c1, c2, el) {
   currentTheme = { c1: c1, c2: c2 };
   document.documentElement.style.setProperty("--accent-1", c1);
@@ -905,27 +865,18 @@ function setPreset(key) {
 }
 
 function goMain() {
-  var intro = document.getElementById("intro-screen");
-  var scene = document.getElementById("main-scene");
-  var topBar = document.getElementById("top-bar");
-  if (intro) intro.style.display = "none";
-  if (scene) scene.style.display = "flex";
-  if (topBar) topBar.style.display = "flex";
+  document.getElementById("intro-screen").style.display = "none";
+  document.getElementById("hud-scene").style.display = "flex";
+  document.getElementById("top-bar").style.display = "flex";
   startSong();
   burstFx(65);
-}
-
-function pickWish(idx) {
-  var el = document.getElementById("wish-toast");
-  if (el && WISHES[idx]) el.textContent = WISHES[idx];
-  burstFx(30);
 }
 
 function moveNo() {
   var btn = document.getElementById("run-btn");
   if (!btn) return;
-  var x = Math.round((Math.random() - 0.5) * 150);
-  var y = Math.round((Math.random() - 0.5) * 110);
+  var x = Math.round((Math.random() - 0.5) * 140);
+  var y = Math.round((Math.random() - 0.5) * 90);
   btn.style.transform = "translate(" + x + "px, " + y + "px)";
 }
 
@@ -939,53 +890,23 @@ function closeModal(id) {
   if (m) m.style.display = "none";
 }
 
-var snowC = document.getElementById("snow-canvas");
+/* --- PHÁO HOA & TIM --- */
 var fxC = document.getElementById("fx-canvas");
-var sCtx = snowC.getContext("2d");
 var fCtx = fxC.getContext("2d");
 var W = window.innerWidth || 390;
 var H = window.innerHeight || 844;
-snowC.width = fxC.width = W;
-snowC.height = fxC.height = H;
-
-/* Tuyết có độ sâu gần/xa kiểu 3D */
-var flakes = [];
-for (var i = 0; i < 75; i++) {
-  var depth = Math.random();
-  flakes.push({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    r: depth * 2.8 + 0.9,
-    d: depth * 1.1 + 0.35,
-    a: depth * 0.55 + 0.3
-  });
-}
-
-function loopSnow() {
-  sCtx.clearRect(0, 0, W, H);
-  for (var j = 0; j < flakes.length; j++) {
-    var f = flakes[j];
-    sCtx.fillStyle = "rgba(255, 252, 240, " + f.a.toFixed(2) + ")";
-    sCtx.beginPath();
-    sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    sCtx.fill();
-    f.y += f.d;
-    f.x += Math.sin(f.y * 0.012) * 0.45;
-    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
-  }
-  requestAnimationFrame(loopSnow);
-}
-loopSnow();
+fxC.width = W;
+fxC.height = H;
 
 var parts = [];
 function burstFx(n) {
-  var cols = [currentTheme.c1, currentTheme.c2, "#ffe082", "#72efdd", "#ff758f", "#ffffff"];
+  var cols = [currentTheme.c1, currentTheme.c2, "#ffd166", "#72efdd", "#ff758f", "#ffffff"];
   for (var b = 0; b < 3; b++) {
     var cx = W * (0.25 + Math.random() * 0.5);
     var cy = H * (0.2 + Math.random() * 0.35);
     for (var k = 0; k < n / 3; k++) {
       var ang = Math.random() * Math.PI * 2;
-      var spd = Math.random() * 5 + 1.8;
+      var spd = Math.random() * 4.8 + 1.8;
       parts.push({
         x: cx, y: cy,
         vx: Math.cos(ang) * spd,
@@ -1015,7 +936,7 @@ function loopFx() {
       } else {
         fCtx.fillStyle = p.col;
         fCtx.beginPath();
-        fCtx.arc(p.x, p.y, 3.4, 0, Math.PI * 2);
+        fCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
         fCtx.fill();
       }
       next.push(p);
@@ -1030,8 +951,11 @@ loopFx();
 window.addEventListener("resize", function() {
   W = window.innerWidth || 390;
   H = window.innerHeight || 844;
-  snowC.width = fxC.width = W;
-  snowC.height = fxC.height = H;
+  fxC.width = W;
+  fxC.height = H;
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
 });
 
 function applyGift(d) {
@@ -1053,18 +977,6 @@ function applyGift(d) {
     document.documentElement.style.setProperty("--accent-1", d.c1);
     document.documentElement.style.setProperty("--accent-2", d.c2);
   }
-  if (d.mood && MOODS[d.mood]) {
-    currentMood = d.mood;
-    var m = MOODS[d.mood];
-    var r = document.documentElement.style;
-    r.setProperty("--bg-1", m.b1);
-    r.setProperty("--bg-2", m.b2);
-    r.setProperty("--bg-3", m.b3);
-    r.setProperty("--tree-1", m.t1);
-    r.setProperty("--tree-2", m.t2);
-    r.setProperty("--tree-3", m.t3);
-  }
-  if (typeof d.tilt === "number") tiltPower = d.tilt;
   if (d.emoji) {
     currentEmoji = d.emoji;
     var topEm = document.getElementById("intro-emoji");
@@ -1102,8 +1014,6 @@ function saveGift() {
     m: document.getElementById("inp-msg").value.trim(),
     c1: currentTheme.c1,
     c2: currentTheme.c2,
-    mood: currentMood,
-    tilt: tiltPower,
     emoji: currentEmoji,
     songType: sel ? sel.value : "synth:jingle",
     songCustom: customUrl
@@ -1115,7 +1025,7 @@ function saveGift() {
   try { history.replaceState(null, "", "#" + enc); } catch (e) {}
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(link).then(function() {
-      alert("Đã lưu và copy link tặng 3D! Bạn có thể dán gửi ngay cho người ấy.");
+      alert("Đã lưu và copy link tặng! Bạn có thể dán gửi ngay cho người ấy.");
       closeModal("edit-modal");
     }).catch(function() {
       prompt("Copy đường link dưới đây để gửi:", link);
