@@ -2,198 +2,142 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Khủng Long Chạy</title>
-<meta name="claude:search" content="Trò chơi khủng long chạy kiểu Chrome Dino bằng tiếng Việt. Người chơi nhấn nút nhảy hoặc cúi để né xương rồng dưới đất và chim bay trên cao. Điểm và kỷ lục hiển thị, tốc độ tăng dần chậm. Giao diện hoàng hôn, khủng long xanh dễ thương.">
+<title>Khủng Long Pixel</title>
+<meta name="claude:search" content="Trò chơi khủng long chạy phong cách máy chơi game cầm tay retro, màn hình xanh lá bốn sắc như Game Boy. Khủng long, xương rồng và chim đều là pixel art. Nhấn nút A để nhảy, nút B để cúi, có điểm, điểm cao nhất và tốc độ tăng dần chậm.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <style>
-:root{--bg:#fbeedd;--ink:#3b2a4a;--card:#fff7ec;--line:#e6cfae;--accent:#ff7a59;--mint:#3fbf7f;
+:root{--bg:#e9e4f2;--ink:#2a2640;--shell:#d6cfe8;--shell2:#b9b0d6;--bezel:#4b4768;--lcd:#9bbc0f;--dk:#0f380f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1330;--ink:#f5e9ff;--card:#271d45;--line:#42346b}}
-:root[data-theme="dark"]{--bg:#1a1330;--ink:#f5e9ff;--card:#271d45;--line:#42346b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121f;--ink:#efeaff;--shell:#a79fc4;--shell2:#8a81ab}}
+:root[data-theme="dark"]{--bg:#15121f;--ink:#efeaff;--shell:#a79fc4;--shell2:#8a81ab}
 html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
-main{width:100%;max-width:820px}
-h1{margin:4px 0 12px;font-size:clamp(26px,6vw,38px);font-weight:800}
-.stats{display:flex;gap:10px;margin-bottom:12px}
-.stat{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
-.stat small{display:block;font-size:13px;opacity:.7;line-height:1.1}
-.stat b{font-size:clamp(22px,5vw,30px);font-weight:800;font-variant-numeric:tabular-nums}
-.stat.hi b{color:var(--accent)}
-.stage{border-radius:20px;overflow:hidden;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
-canvas{display:block;width:100%;height:auto;touch-action:none}
-.ctrl{display:flex;gap:12px;margin-top:22px}
-button{flex:1;font:inherit;font-size:clamp(20px,5vw,26px);font-weight:800;padding:14px 10px;border-radius:16px;border:3px solid var(--ink);color:#fff;cursor:pointer;user-select:none;touch-action:none;box-shadow:0 5px 0 var(--ink);transition:transform .06s,box-shadow .06s}
-button:active,button.on{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-#jump{background:var(--mint)}#duck{background:#7a5af8}
-p.tip{margin:16px 2px 0;font-size:15px;opacity:.75}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"VT323","Courier New",monospace;display:flex;justify-content:center;align-items:flex-start;padding:16px}
+.console{width:100%;max-width:560px;background:var(--shell);border-radius:22px 22px 70px 22px;padding:20px 18px 26px;box-shadow:inset -6px -8px 0 var(--shell2),0 10px 0 rgba(0,0,0,.25)}
+.bezel{background:var(--bezel);border-radius:14px 14px 40px 14px;padding:14px 14px 18px}
+.bar{display:flex;justify-content:space-between;color:#cfc9e6;font-size:20px;padding:0 2px 6px}
+.lcd{background:var(--lcd);border:4px solid var(--dk);border-radius:4px;overflow:hidden}
+.hud{display:flex;justify-content:space-between;gap:8px;padding:2px 10px;font-size:clamp(20px,5vw,26px);color:var(--dk);border-bottom:3px solid var(--dk);font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.brand{margin:14px 4px 4px;font-size:30px;color:var(--bezel);letter-spacing:2px}
+.pad{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding:0 6px}
+.pad div{text-align:center;font-size:22px;color:var(--bezel)}
+button{display:block;margin:0 auto 6px;width:clamp(82px,24vw,108px);height:clamp(82px,24vw,108px);border-radius:50%;border:4px solid #2a1330;font:inherit;font-size:44px;color:#fff;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 7px 0 #2a1330,inset -5px -5px 0 rgba(0,0,0,.22);transition:transform .05s,box-shadow .05s}
+button:active,button.on{transform:translateY(6px);box-shadow:0 1px 0 #2a1330,inset -5px -5px 0 rgba(0,0,0,.22)}
+button:focus-visible{outline:4px solid var(--dk);outline-offset:4px}
+#duck{background:#8b5cf6;margin-bottom:28px}#jump{background:#e5336d}
+.tip{margin:16px 4px 0;font-size:20px;color:var(--bezel)}
 </style>
 </head>
 <body>
-<main>
-<h1>Khủng Long Chạy 🦖</h1>
-<div class="stats">
-<div class="stat"><small>Điểm</small><b id="sc">0</b></div>
-<div class="stat hi"><small>Cao nhất</small><b id="hi">0</b></div>
-<div class="stat"><small>Tốc độ</small><b id="sp">1.0x</b></div>
+<div class="console">
+ <div class="bezel">
+  <div class="bar"><span>●</span><span>KHỦNG LONG</span></div>
+  <div class="lcd">
+   <div class="hud"><span>ĐIỂM <b id="sc">00000</b></span><span>CAO <b id="hi">00000</b></span><span id="sp">x1.0</span></div>
+   <canvas id="c" width="800" height="300"></canvas>
+  </div>
+ </div>
+ <div class="brand">DINO-BOY</div>
+ <div class="pad">
+  <div><button id="duck" aria-label="Cúi">B</button>Cúi</div>
+  <div><button id="jump" aria-label="Nhảy">A</button>Nhảy</div>
+ </div>
+ <p class="tip">Bàn phím: Space hoặc ↑ để nhảy, giữ ↓ để cúi. Chim thấp thì nhảy, chim cao thì cúi.</p>
 </div>
-<div class="stage"><canvas id="c" width="800" height="300"></canvas></div>
-<div class="ctrl">
-<button id="jump">⬆ Nhảy</button>
-<button id="duck">⬇ Cúi</button>
-</div>
-<p class="tip">Máy tính: Space hoặc ↑ để nhảy, ↓ để cúi (giữ). Chim bay thấp thì nhảy, chim bay cao thì cúi.</p>
-</main>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-const W=800,H=300,G=250,DX=70;
+const W=800,H=300,G=250,DX=70,U=3;
+const C1='#9bbc0f',C2='#8bac0f',C3='#306230',C4='#0f380f';
 const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(5,'0');
+const DINO=["......DDDDDDDD..","......DD.DDDDDD.","......DDDDDDDDDD","......DDDDDDDDDD","......DDDDDD....","......DDDDDDDD..","D....DDDDDDDD...","DD...DDDDDDDDD..","DDD..DDDDDDDD.D.","DDDDDDDDDDDDD...",".DDDDDDDDDDDDD..","..DDDDDDDDDDD...","...DDDDDDDDD....","....DDDDDDDD....",".....DDDDDD....."];
+const LEGS={A:[".....DD..DD.....",".....DD.........",".....DDD........"],B:[".....DD..DD.....",".........DD.....",".........DDD...."],J:[".....DD..DD.....",".....DD..DD.....",".....DDD.DDD...."]};
+const DEAD="......DD.D.DDDD.";
+const DUCK=["...........DDDDDDDD.","...........DD.DDDDDD","..........DDDDDDDDDD","DD..DDDDDDDDDDDD....","DDDDDDDDDDDDDDDD....",".DDDDDDDDDDDDDDD....","..DDDDDDDDDDDDD.....","....DDDDDDDDDD......"];
+const DLEG={A:["....DD..DD.........."],B:["......DD..DD........"],J:["....DD..DD.........."]};
+const BIRD_UP=["........DD....",".......DDD....","......DDDD...."];
+const BIRD_BODY=["DD...DDDDDDDD.",".DDDMDDDDDDDDD","..DDDDDDDDDD..","....DDDDDD...."];
+const BIRD_DN=["......DDDD....",".......DDD....","........DD...."];
 let state='ready',score=0,hi=0,speed=5,obs=[],clouds=[],dino,last=0,fr=0,off=0,duckHeld=false;
-try{hi=+localStorage.getItem('dino-hi')||0}catch(e){}
-$('hi').textContent=hi;
-const stars=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*130,r:Math.random()*1.4+.4}));
-function reset(){score=0;speed=5;obs=[];off=0;fr=0;dino={y:0,vy:0,duck:duckHeld,dead:false};
-clouds=[{x:150,y:60,s:1},{x:480,y:95,s:.8},{x:720,y:50,s:1.2}]}
+try{hi=+localStorage.getItem('dino-pixel-hi')||0}catch(e){}
+$('hi').textContent=pad(hi);
+function reset(){score=0;speed=5;obs=[];off=0;fr=0;dino={y:0,vy:0,dead:false};
+ clouds=[{x:140,y:50},{x:430,y:85},{x:700,y:40}];$('sc').textContent=pad(0);$('sp').textContent='x1.0'}
 reset();
-function jump(){
- if(state!=='running'){start();return}
- if(dino.y===0&&!duckHeld)dino.vy=13.6;
-}
+function sp(rows,x,y,col){x=Math.round(x);y=Math.round(y);
+ for(let r=0;r<rows.length;r++)for(let c=0;c<rows[r].length;c++){const ch=rows[r][c];if(ch==='.')continue;
+  ctx.fillStyle=ch==='M'?C1:(col||C4);ctx.fillRect(x+c*U,y+r*U,U,U)}}
+function jump(){if(state!=='running'){start();return}if(dino.y===0&&!duckHeld)dino.vy=13.6}
 function start(){if(state==='over')reset();state='running';last=performance.now()}
-function setDuck(v){duckHeld=v;if(dino)dino.duck=v;$('duck').classList.toggle('on',v)}
+function setDuck(v){duckHeld=v;$('duck').classList.toggle('on',v)}
 addEventListener('keydown',e=>{
  if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat){jump();$('jump').classList.add('on')}}
- if(['ArrowDown','KeyS'].includes(e.code)){e.preventDefault();setDuck(true)}
-});
+ if(['ArrowDown','KeyS'].includes(e.code)){e.preventDefault();setDuck(true)}});
 addEventListener('keyup',e=>{
  if(['Space','ArrowUp','KeyW'].includes(e.code))$('jump').classList.remove('on');
- if(['ArrowDown','KeyS'].includes(e.code))setDuck(false);
-});
+ if(['ArrowDown','KeyS'].includes(e.code))setDuck(false)});
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-const db=$('duck');
-db.addEventListener('pointerdown',e=>{e.preventDefault();setDuck(true)});
+const db=$('duck');db.addEventListener('pointerdown',e=>{e.preventDefault();setDuck(true)});
 ['pointerup','pointerleave','pointercancel'].forEach(n=>db.addEventListener(n,()=>setDuck(false)));
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
-
 function spawn(){
- if(score>150&&Math.random()<.32){
-  obs.push({t:'b',x:W+20,w:46,h:30,y:Math.random()<.5?42:12});
- }else{
-  const n=1+Math.floor(Math.random()*(score>300?3:2)),big=Math.random()<.4;
-  const cw=big?24:18,ch=big?58:42;
-  obs.push({t:'c',x:W+20,w:cw*n+(n-1)*6,h:ch,n,cw,y:0});
- }
+ if(score>150&&Math.random()<.32)obs.push({t:'b',x:W+20,w:42,h:30,y:Math.random()<.5?42:12});
+ else{const big=Math.random()<.4,n=1+Math.floor(Math.random()*(score>300?3:2)),h=(big?19:14)*U;
+  obs.push({t:'c',x:W+20,w:n*10*U+(n-1)*2*U,h,n,y:0})}
 }
 function update(dt){
- speed=Math.min(10.5,5+score*0.0035);
- score+=speed*dt*0.03;
- fr+=dt;off=(off+speed*dt)%40;
- if(dino.y>0||dino.vy>0){
-  const g=(duckHeld&&dino.y>0)?1.9:.72;
-  dino.vy-=g*dt;dino.y+=dino.vy*dt;
-  if(dino.y<=0){dino.y=0;dino.vy=0}
- }
- dino.duck=duckHeld;
- clouds.forEach(c=>{c.x-=speed*dt*.15;if(c.x<-80){c.x=W+80;c.y=40+Math.random()*70}});
- obs.forEach(o=>o.x-=speed*dt);
- obs=obs.filter(o=>o.x>-80);
+ speed=Math.min(10.5,5+score*0.0035);score+=speed*dt*0.03;fr+=dt;off=(off+speed*dt)%48;
+ if(dino.y>0||dino.vy>0){const g=(duckHeld&&dino.y>0)?1.9:.72;dino.vy-=g*dt;dino.y+=dino.vy*dt;if(dino.y<=0){dino.y=0;dino.vy=0}}
+ clouds.forEach(c=>{c.x-=speed*dt*.2;if(c.x<-70){c.x=W+60;c.y=30+Math.random()*70}});
+ obs.forEach(o=>o.x-=speed*dt);obs=obs.filter(o=>o.x>-120);
  const lo=obs[obs.length-1];
  if(!lo||lo.x<W-lo.gap){spawn();obs[obs.length-1].gap=300+speed*28+Math.random()*120}
- const ducking=duckHeld&&dino.y===0;
- const dh=ducking?28:52,dw=ducking?54:40,m=7;
- const dl=DX+m,dr=DX+dw-m,dtp=G-dino.y-dh+m,dbt=G-dino.y-m;
- for(const o of obs){
-  if(dl<o.x+o.w-5&&dr>o.x+5&&dtp<G-o.y-5&&dbt>G-o.y-o.h+5){die();return}
- }
- $('sc').textContent=Math.floor(score);
- $('sp').textContent=(speed/5).toFixed(1)+'x';
+ const dk=duckHeld&&dino.y===0,dh=dk?27:54,dw=dk?60:48,m=7;
+ const l=DX+m,r=DX+dw-m,t=G-dino.y-dh+m,b=G-dino.y-m;
+ for(const o of obs)if(l<o.x+o.w-5&&r>o.x+5&&t<G-o.y-5&&b>G-o.y-o.h+5){die();return}
+ $('sc').textContent=pad(Math.floor(score));$('sp').textContent='x'+(speed/5).toFixed(1);
 }
-function die(){
- state='over';dino.dead=true;
- const s=Math.floor(score);
- if(s>hi){hi=s;$('hi').textContent=hi;try{localStorage.setItem('dino-hi',hi)}catch(e){}}
- $('sc').textContent=s;
-}
-function rr(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function tri(a,b,c,d,e,f,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.lineTo(e,f);ctx.closePath();ctx.fill()}
-function circ(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
-function eye(x,y,dead){
- if(dead){ctx.strokeStyle='#2b1f3d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-3,y-3);ctx.lineTo(x+3,y+3);ctx.moveTo(x+3,y-3);ctx.lineTo(x-3,y+3);ctx.stroke();return}
- circ(x,y,5,'#fff');circ(x+1.5,y,2.6,'#2b1f3d');circ(x-4,y+7,3,'#ffb3c1');
-}
+function die(){state='over';dino.dead=true;const s=Math.floor(score);
+ if(s>hi){hi=s;$('hi').textContent=pad(hi);try{localStorage.setItem('dino-pixel-hi',hi)}catch(e){}}
+ $('sc').textContent=pad(s)}
 function drawDino(){
- const d=dino,yb=G-d.y,ducking=duckHeld&&d.y===0;
- const run=state==='running'&&d.y===0,step=Math.floor(fr/5)%2;
- const GR='#4fd08a',DK='#2fa76a',CR='#fff3d6',OR='#ff9f43';
- ctx.save();ctx.translate(DX,yb);
- ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(24,d.y+2,24,4,0,0,7);ctx.fill();
- const l1=run&&step?-4:0,l2=run&&!step?-4:0;
- rr(12,-12+l1,9,12-l1,3,DK);rr(26,-12+l2,9,12-l2,3,DK);
- if(!ducking){
-  tri(8,-34,-14,-16,10,-18,GR);
-  rr(6,-40,32,30,12,GR);rr(14,-30,20,20,9,CR);
-  [10,18,26].forEach((s,i)=>tri(s,-40,s+4,-48-(i==1?2:0),s+8,-40,OR));
-  rr(22,-58,32,24,10,GR);rr(40,-50,14,10,5,'#7be3a6');rr(33,-27,8,5,2,DK);
-  eye(40,-50,d.dead);
- }else{
-  tri(6,-20,-16,-6,8,-8,GR);
-  rr(4,-28,42,22,10,GR);rr(12,-20,26,12,6,CR);
-  [10,20,30].forEach(s=>tri(s,-28,s+4,-35,s+8,-28,OR));
-  rr(36,-34,26,20,9,GR);rr(52,-28,10,9,4,'#7be3a6');
-  eye(50,-27,d.dead);
- }
- ctx.restore();
+ const dk=duckHeld&&dino.y===0,run=state==='running'&&dino.y===0;
+ const f=dino.y>0?'J':(run&&Math.floor(fr/5)%2?'A':'B');
+ if(!dk){const top=G-dino.y-54,rows=DINO.slice();if(dino.dead)rows[1]=DEAD;sp(rows.concat(LEGS[f]),DX,top)}
+ else{sp(DUCK.concat(DLEG[f]),DX,G-27)}
 }
 function drawCactus(o){
- const C='#2e9a63',L='#46c27f';
- for(let i=0;i<o.n;i++){
-  const x=o.x+i*(o.cw+6),w=o.cw,h=o.h,top=G-h;
-  rr(x+w*.3,top,w*.4,h,w*.2,C);rr(x+w*.3,top,w*.14,h,w*.1,L);
-  rr(x,top+h*.35,w*.32,h*.1,3,C);rr(x,top+h*.2,w*.14,h*.25,3,C);
-  rr(x+w*.68,top+h*.5,w*.32,h*.1,3,C);rr(x+w*.86,top+h*.32,w*.14,h*.28,3,C);
- }
+ for(let i=0;i<o.n;i++){const x=o.x+i*12*U,top=G-o.h,h=o.h/U;
+  const R=(cx,cy,w,hh)=>{ctx.fillStyle=C4;ctx.fillRect(Math.round(x+cx*U),Math.round(top+cy*U),w*U,hh*U)};
+  R(3,0,4,h);R(0,Math.round(h*.4),3,1);R(0,Math.round(h*.4)-3,1,4);
+  R(7,Math.round(h*.55),3,1);R(9,Math.round(h*.55)-3,1,4);
+  ctx.fillStyle=C3;ctx.fillRect(Math.round(x+3*U),Math.round(top),U,o.h)}
 }
-function drawBird(o){
- const x=o.x,y=G-o.y-o.h,up=Math.floor(fr/7)%2;
- ctx.fillStyle='#ff6f91';ctx.beginPath();ctx.ellipse(x+24,y+18,17,10,0,0,7);ctx.fill();
- rr(x+34,y+6,14,12,6,'#ff6f91');
- tri(x+47,y+11,x+57,y+14,x+47,y+17,'#ffc145');
- circ(x+42,y+11,3,'#fff');circ(x+43,y+11,1.5,'#2b1f3d');
- tri(x+8,y+16,x-6,y+10,x+10,y+22,'#e0527a');
- if(up)tri(x+14,y+14,x+30,y+14,x+22,y-10,'#ff9bb3');
- else tri(x+14,y+20,x+30,y+20,x+22,y+40,'#ff9bb3');
-}
+function drawBird(o){const y=G-o.y-o.h,up=Math.floor(fr/8)%2;
+ sp((up?BIRD_UP:["","",""]).concat(BIRD_BODY,up?["","",""]:BIRD_DN).map(r=>r||''),o.x,y)}
 function draw(){
- const sky=ctx.createLinearGradient(0,0,0,G);
- sky.addColorStop(0,'#2b1d58');sky.addColorStop(.55,'#8a4a8f');sky.addColorStop(1,'#ff9a76');
- ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>circ(s.x,s.y,s.r,'rgba(255,255,255,.7)'));
- circ(620,170,46,'#ffd68a');
- ctx.fillStyle='#6b3a7d';ctx.beginPath();ctx.moveTo(0,G);
- for(let x=0;x<=W;x+=40)ctx.lineTo(x,G-35-30*Math.abs(Math.sin(x*.011+1)));
- ctx.lineTo(W,G);ctx.fill();
- clouds.forEach(c=>[[0,0,22],[22,6,17],[-22,8,15]].forEach(p=>circ(c.x+p[0]*c.s,c.y+p[1]*c.s,p[2]*c.s,'rgba(255,230,240,.35)')));
- ctx.fillStyle='#e8b98a';ctx.fillRect(0,G,W,H-G);
- ctx.fillStyle='#c98f63';ctx.fillRect(0,G,W,4);
- ctx.fillStyle='#b97c52';for(let x=-off;x<W;x+=40){ctx.fillRect(x,G+16,16,3);ctx.fillRect(x+22,G+32,8,3)}
+ ctx.fillStyle=C1;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=C2;clouds.forEach(c=>{const x=Math.round(c.x/U)*U,y=Math.round(c.y/U)*U;
+  ctx.fillRect(x,y+U*2,U*14,U*3);ctx.fillRect(x+U*3,y,U*7,U*3);ctx.fillRect(x+U*9,y+U,U*4,U*2)});
+ ctx.fillStyle=C2;for(let x=0;x<W;x+=U*8){const h=U*(2+((x/24)|0)%4*2);ctx.fillRect(x,G-h-U*2,U*8,h)}
+ ctx.fillStyle=C4;ctx.fillRect(0,G,W,U);
+ ctx.fillStyle=C3;ctx.fillRect(0,G+U,W,H-G);
+ ctx.fillStyle=C4;for(let x=-off;x<W;x+=48){ctx.fillRect(x,G+U*4,U*4,U);ctx.fillRect(x+U*9,G+U*9,U*2,U)}
  obs.forEach(o=>o.t==='c'?drawCactus(o):drawBird(o));
  drawDino();
  if(state!=='running'){
-  ctx.textAlign='center';
-  ctx.fillStyle='rgba(30,15,50,.55)';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#fff';ctx.font='800 40px "Baloo 2",system-ui,sans-serif';
-  ctx.fillText(state==='over'?'Thua rồi! Điểm: '+Math.floor(score):'Sẵn sàng chưa?',W/2,120);
-  ctx.font='600 22px "Baloo 2",system-ui,sans-serif';
-  ctx.fillText(state==='over'?'Nhấn Nhảy hoặc Space để chơi lại':'Nhấn Nhảy hoặc Space để bắt đầu',W/2,160);
+  ctx.textAlign='center';ctx.fillStyle='rgba(155,188,15,.8)';ctx.fillRect(130,70,540,110);
+  ctx.strokeStyle=C4;ctx.lineWidth=4;ctx.strokeRect(130,70,540,110);
+  ctx.fillStyle=C4;ctx.font='48px VT323,monospace';
+  ctx.fillText(state==='over'?'GAME OVER - '+pad(Math.floor(score)):'BẤM A ĐỂ CHƠI',W/2,122);
+  ctx.font='30px VT323,monospace';
+  ctx.fillText(state==='over'?'Bấm A hoặc Space để chơi lại':'Space / A = nhảy, B = cúi',W/2,160);
  }
 }
-function loop(now){
- const dt=Math.min(2.5,(now-last)/16.667||1);last=now;
- if(state==='running')update(dt);
- draw();requestAnimationFrame(loop);
-}
+function loop(now){const dt=Math.min(2.5,(now-last)/16.667||1);last=now;
+ if(state==='running')update(dt);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(t=>{last=t;loop(t)});
 </script>
 </body>
